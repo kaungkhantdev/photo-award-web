@@ -1,3 +1,498 @@
 /* You can add global styles to this file, and also import other style files */
 
 @import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+}
+
+:root {
+  --ink: #1A1917; --canvas: #F7F6F2; --surface: #FCFCFA;
+  --line: #E6E4DD; --fog: #EEEEE9; --muted: #6B665F;
+  --coral: #F05A47; --coral-ink: #B23A2B; --coral-soft: #FDE6E1;
+  --citron: #D6F268; --citron-ink: #4F6B18; --citron-soft: #EAF5D2;
+  --plum: #382A52; --plum-ink: #382A52; --plum-soft: #EEEAF5;
+  --teal: #347A76; --teal-ink: #1F5B58; --teal-soft: #E2EFEE;
+  --amber: #A66A00; --amber-ink: #8A5800; --amber-soft: #FFF1CE;
+  --gold: #7A5B00; --gold-soft: #F6E7B8;
+  --silver: #57534E; --silver-soft: #E8E8E8;
+  --bronze: #7C4A20; --bronze-soft: #F0DDCB;
+  --lumen-header: 74px; --lumen-rail: 272px; --lumen-page: 1280px;
+}
+
+@theme inline {
+  --color-ink: var(--ink); --color-canvas: var(--canvas); --color-surface: var(--surface);
+  --color-line: var(--line); --color-fog: var(--fog); --color-muted: var(--muted);
+  --color-coral: var(--coral); --color-coral-ink: var(--coral-ink); --color-coral-soft: var(--coral-soft);
+  --color-citron: var(--citron); --color-citron-ink: var(--citron-ink); --color-citron-soft: var(--citron-soft);
+  --color-plum: var(--plum); --color-plum-ink: var(--plum-ink); --color-plum-soft: var(--plum-soft);
+  --color-teal: var(--teal); --color-teal-ink: var(--teal-ink); --color-teal-soft: var(--teal-soft);
+  --color-amber: var(--amber); --color-amber-ink: var(--amber-ink); --color-amber-soft: var(--amber-soft);
+  --color-gold: var(--gold); --color-gold-soft: var(--gold-soft);
+  --color-silver: var(--silver); --color-silver-soft: var(--silver-soft);
+  --color-bronze: var(--bronze); --color-bronze-soft: var(--bronze-soft);
+
+  --text-3xs: .5625rem; --text-3xs--line-height: .75rem;
+  --text-2xs: .625rem; --text-2xs--line-height: .875rem;
+  --container-page: var(--lumen-page);
+}
+
+* { -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font: 400 1rem/1.5 'DM Sans', system-ui, sans-serif;
+}
+
+@layer components {
+  /* All three portals — organizer, judge, entrant — are this shell: a plum rail
+   at one width, a sticky bar at one height, one gutter, one measure. */
+
+  .lumen-app { display: flex; min-height: 100vh; }
+
+  .lumen-rail {
+    position: fixed;
+    inset-block: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    width: var(--lumen-rail);
+    flex-direction: column;
+    /* The rail itself never scrolls — only its body does, below. Letting the
+       whole rail scroll took the wordmark and the season picker off the top of
+       a short laptop window, with nothing to say they had gone. */
+    overflow: hidden;
+    padding: 1.25rem;
+    background: var(--plum);
+    border-right: 1px solid rgba(255, 255, 255, .1);
+    color: #fff;
+    transform: translateX(-100%);
+    transition: transform .28s cubic-bezier(.16, 1, .3, 1);
+  }
+  /* `visibility` and not just the transform: an off-screen rail that is still
+     `visible` keeps all six of its links in the tab order, so a keyboard user
+     below 1024px tabs through a menu they cannot see. */
+  .lumen-rail { visibility: hidden; }
+  .lumen-rail.open { transform: translateX(0); visibility: visible; }
+
+  /* The lockup is pinned; everything under it scrolls when the window is too
+     short for the nav. `overscroll-behavior: contain` stops a wheel that reaches
+     the end of the rail from carrying on into the page behind it. */
+  .lumen-rail-head { flex: none; }
+  .lumen-rail-body {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  /* Scrim behind the off-canvas rail. Absent from the DOM until a rail opens. */
+  .lumen-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    background: rgba(26, 25, 23, .45);
+    backdrop-filter: blur(2px);
+  }
+
+  .lumen-main { min-width: 0; flex: 1; }
+
+  .lumen-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    height: var(--lumen-header);
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--canvas) 90%, transparent);
+    backdrop-filter: blur(16px);
+    padding-inline: 1.25rem;
+  }
+
+  /* One gutter and one measure for every page in the product. */
+  .lumen-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: calc(var(--lumen-page) + 2.5rem);
+    padding: 1.5rem 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .lumen-topbar { padding-inline: 2rem; }
+    .lumen-page { max-width: calc(var(--lumen-page) + 4rem); padding: 1.75rem 2rem; }
+  }
+  @media (min-width: 1024px) {
+    /* Fixed, not sticky. A sticky element can only travel inside its containing
+       block, and .lumen-app is exactly 100vh tall while the rail is too — so
+       there is no room to stick, and any bottom padding on <body>, outside the
+       container, drags the whole rail off the top on the first scroll. Fixed
+       takes it out of flow entirely, so .lumen-main carries the rail's width as
+       a margin instead. */
+    .lumen-rail { position: fixed; top: 0; height: 100vh; transform: none; visibility: visible; }
+    .lumen-main { margin-left: var(--lumen-rail); }
+    .lumen-scrim { display: none; }
+    .lumen-topbar { padding-inline: 2.5rem; }
+    .lumen-page { max-width: calc(var(--lumen-page) + 5rem); padding: 2rem 2.5rem; }
+  }
+
+  /* Anything that pins itself below the top bar measures from the same token. */
+  .sticky-under-bar { position: sticky; top: var(--lumen-header); z-index: 20; }
+  .scroll-under-bar { scroll-margin-top: calc(var(--lumen-header) + 1.25rem); }
+
+  /* ============================================================= 2. Surfaces */
+
+  .card {
+    border-radius: 1rem;
+    /*border: 1px solid var(--line);*/
+    background: #fff;
+    box-shadow: 0 8px 30px rgba(33, 30, 24, .06);
+  }
+  /* Cards that hold their own content pad themselves; cards that host a table
+     or an empty state stay bare and let the child pad. */
+  .card-pad { padding: 1rem; }
+  @media (min-width: 640px) { .card-pad { padding: 1.25rem; } }
+
+  /* A panel nested inside a card. One spelling, was seven. */
+  .card-inset {
+    border-radius: .75rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: .875rem;
+  }
+
+  /* The dark banner at the top of a portal. Organizer and entrant share it. */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--ink);
+    color: #fff;
+    padding: 1.5rem;
+    box-shadow: 0 8px 30px rgba(33, 30, 24, .06);
+  }
+  @media (min-width: 640px) { .hero { padding: 2rem; } }
+
+  /* ================================================================= 3. Type */
+
+  /* The most repeated text in the product: one size, one tracking, one weight,
+     and a colour that actually clears AA at this size. */
+  .kicker {
+    font-size: .625rem;
+    line-height: .875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    /* --muted, not stone-500: at 10px this has to clear 4.5:1 on all three of
+       our grounds (canvas 5.26, white 5.69, fog 4.89) and stone-500 does not. */
+    color: var(--muted);
+  }
+  .kicker-on-dark { color: rgba(255, 255, 255, .7); }
+  .kicker-accent { color: var(--citron); }
+
+  /* The wordmark sub-label, and the only place a second tracking is allowed. */
+  .kicker-brand {
+    font-size: .5625rem;
+    line-height: .75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .22em;
+  }
+
+  .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .75rem; }
+  .section-title { margin-top: .25rem; font-family: 'DM Serif Display', Georgia, serif; font-size: 1.5rem; line-height: 1.25; }
+  .section-note { margin-top: .25rem; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+
+  /* ============================================================= 4. Controls */
+
+  /* Every button in the product is .btn plus one variant. The base guarantees
+     the 40px hit area that a dozen hand-rolled buttons used to miss. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    min-height: 2.5rem;
+    border-radius: .75rem;
+    border: 1px solid transparent;
+    padding: 0 1rem;
+    font-size: .875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn:disabled { cursor: not-allowed; opacity: .45; }
+
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-primary:not(:disabled):hover { background: var(--plum); }
+
+  .btn-secondary { border-color: var(--line); background: #fff; color: var(--ink); }
+  .btn-secondary:not(:disabled):hover { background: var(--fog); }
+
+  .btn-ghost { background: transparent; color: var(--muted); }
+  .btn-ghost:not(:disabled):hover { background: var(--fog); color: var(--ink); }
+
+  .btn-danger { background: var(--coral-ink); color: #fff; }   /* white on plain coral is 3.36:1 */
+  .btn-danger:not(:disabled):hover { background: #8F2D22; }
+
+  .btn-quiet-danger { background: transparent; color: var(--coral-ink); }
+  .btn-quiet-danger:not(:disabled):hover { background: var(--coral-soft); }
+
+  /* On a dark ground — a hero, the plum rail, a full-bleed band — .btn-primary
+     is ink on ink and disappears (measured 1.0:1 against .hero). These two are
+     the dark-ground pair: invert is the primary action, on-dark the secondary. */
+  .btn-invert { background: #fff; color: var(--ink); }
+  .btn-invert:not(:disabled):hover { background: var(--citron); }
+
+  .btn-on-dark { border-color: rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .1); color: #fff; }
+  .btn-on-dark:not(:disabled):hover { background: rgba(255, 255, 255, .18); }
+
+  /* The one smaller step, still a legal 36px target. */
+  .btn-sm { min-height: 2.25rem; padding: 0 .75rem; font-size: .75rem; gap: .375rem; }
+  .btn-block { width: 100%; }
+
+  /* Square icon button — one size, everywhere. */
+  .btn-icon {
+    display: inline-grid;
+    place-items: center;
+    height: 2.25rem;
+    width: 2.25rem;
+    flex: none;
+    border-radius: .75rem;
+    border: 1px solid transparent;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .btn-icon-quiet { color: var(--muted); }
+  .btn-icon-quiet:hover { background: var(--fog); color: var(--ink); }
+  .btn-icon-outline { border-color: var(--line); background: #fff; }
+  .btn-icon-outline:hover { background: var(--fog); }
+
+  /* Neutral metadata pill. The tinted status/place chips come from theme.js. */
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    border-radius: 9999px;
+    padding: .25rem .5rem;
+    font-size: .625rem;
+    line-height: .875rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .chip-neutral { background: var(--fog); color: var(--muted); }
+  .chip-outline { border: 1px solid var(--line); background: #fff; color: var(--muted); }
+  .chip-on-dark { background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .85); }
+
+  /* Forms — one look for every input in the product. */
+  .field {
+    width: 100%;
+    min-height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    padding: .5rem .75rem;
+    font-size: .875rem;
+    background: #fff;
+    color: var(--ink);
+    outline: none;
+    transition: border-color .15s ease;
+  }
+  .field:focus { border-color: var(--ink); }
+  .field-label { display: block; font-size: .75rem; font-weight: 700; margin-bottom: .375rem; }
+  .field-hint { font-size: .75rem; color: var(--muted); margin-top: .375rem; }
+  /* A field's error, under the field it is about. Coral, the colour a toast
+     says an error in; the field itself takes the same edge. */
+  .field-error { font-size: .75rem; font-weight: 600; color: var(--coral-ink); margin-top: .375rem; }
+  .field[aria-invalid="true"] { border-color: var(--coral-ink); }
+  textarea.field { resize: vertical; min-height: 5rem; }
+  .field-on-dark { border-color: rgba(255, 255, 255, .15); background: rgba(255, 255, 255, .1); color: #fff; }
+  .field-on-dark:focus { border-color: var(--citron); }
+
+  /* Underline tab strip. Base + active, so the two call sites cannot diverge. */
+  .tab {
+    flex: none;
+    border-bottom: 2px solid transparent;
+    padding: .5rem .75rem;
+    font-size: .875rem;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    transition: color .15s ease, border-color .15s ease;
+  }
+  .tab:hover { color: var(--ink); }
+  .tab.active { border-color: var(--ink); color: var(--ink); font-weight: 700; }
+
+  /* Pill filter toggle. */
+  .chip-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    min-height: 2.25rem;
+    border-radius: 9999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: 0 .875rem;
+    font-size: .75rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .chip-toggle:hover { background: var(--fog); }
+  .chip-toggle.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ================================================================= 5. Data */
+
+  /* One table. Cell padding matches .card-pad so a table's first column lines up
+     with the section title above it instead of sitting 8px inside it. */
+  /* `contain: paint` is doing real work here, not decoration: without it a
+     mobile browser widens the layout viewport to fit the table even though the
+     table already scrolls inside this box, and every fixed element — the rail
+     and the top bar especially — is carried off the right of the screen with it.
+     `overflow-x: hidden` on html/body does not prevent that; this does. */
+  .table-wrap { width: 100%; overflow-x: auto; contain: paint; }
+  .lumen-table { width: 100%; border-collapse: collapse; text-align: left; font-size: .875rem; }
+  .lumen-table thead {
+    background: var(--surface);
+    font-size: .625rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--muted);
+  }
+  .lumen-table th, .lumen-table td { padding: .75rem 1rem; }
+  .lumen-table th:first-child, .lumen-table td:first-child { padding-left: 1rem; }
+  .lumen-table th:last-child, .lumen-table td:last-child { padding-right: 1rem; }
+  .lumen-table tbody tr { border-top: 1px solid var(--line); }
+  .lumen-table tbody tr:first-child { border-top: 0; }
+  .lumen-table tbody tr.is-clickable { cursor: pointer; }
+  .lumen-table tbody tr.is-clickable:hover { background: var(--surface); }
+  /* A 16px checkbox is not a hit target. The label around it is what the thumb
+     actually gets, so it carries the 36px the box cannot. */
+  .check-cell { display: flex; min-height: 2.25rem; min-width: 2.25rem; align-items: center; justify-content: center; cursor: pointer; }
+  @media (min-width: 640px) {
+    .lumen-table th:first-child, .lumen-table td:first-child { padding-left: 1.25rem; }
+    .lumen-table th:last-child, .lumen-table td:last-child { padding-right: 1.25rem; }
+  }
+
+  /* =========================================================== 6. Components */
+
+  .nav-link {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: .75rem;
+    border-radius: .75rem;
+    padding: .625rem .75rem;
+    font-size: .875rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, .72);
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .nav-link:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .nav-link.active { background: #fff; color: var(--ink); font-weight: 700; box-shadow: 0 6px 15px rgba(26, 25, 23, .18); }
+  .nav-count { margin-left: auto; border-radius: .375rem; background: rgba(255, 255, 255, .12); padding: .125rem .375rem; font-size: .625rem; font-weight: 700; }
+  .nav-link.active .nav-count { background: var(--fog); color: var(--muted); }
+
+  .queue-card {
+    display: block;
+    width: 100%;
+    border-radius: .75rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    padding: .5rem;
+    text-align: left;
+    transition: border-color .15s ease, background-color .15s ease;
+  }
+  .queue-card:hover { border-color: #C9C5B8; }
+  .queue-card.active { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+
+  .score-btn {
+    display: grid;
+    place-items: center;
+    min-height: 2.25rem;
+    border-radius: .625rem;
+    border: 1px solid var(--line);
+    background: #fff;
+    font-size: .8125rem;
+    font-weight: 700;
+    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+  }
+  .score-btn:hover { background: var(--fog); }
+  .score-btn.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  .step {
+    flex: 1 1 0%;
+    border-radius: 9999px;
+    background: var(--fog);
+    padding: .375rem .5rem;
+    text-align: center;
+    font-size: .625rem;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .step.done { background: var(--citron); color: var(--ink); }
+  .step.current { background: var(--ink); color: #fff; }
+
+  /* ============================================ 7. Imagery, motion, overlays */
+
+  .noise { background-image: radial-gradient(rgba(26,25,23,.07) .6px, transparent .6px); background-size: 5px 5px; }
+  .photo-card:hover .photo-image { transform: scale(1.045); }
+  .photo-image { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+  img.img-fallback { background: linear-gradient(135deg, var(--line) 0%, #D9D6CC 55%, var(--fog) 100%); }
+
+  .slide-up { animation: slide-up .45s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes slide-up { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: translateY(0) } }
+  .appear { animation: appear .35s ease-out both; }
+  @keyframes appear { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: translateY(0) } }
+  .fade-in { animation: fade-in .3s ease-out both; }
+  @keyframes fade-in { from { opacity: 0 } to { opacity: 1 } }
+
+  .lumen-toast { transition: opacity .22s ease, transform .22s ease; }
+
+  /* Right-hand detail drawer. Padding lives on the panel so no caller invents
+     its own inset. */
+  .drawer-panel {
+    transform: translateX(100%);
+    transition: transform .28s cubic-bezier(.16,1,.3,1);
+    overflow-y: auto;
+    padding-bottom: 1.5rem;
+  }
+  .drawer-panel.open { transform: translateX(0); }
+
+  /* Accessible focus ring for keyboard users only. */
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 6px; }
+  .lumen-rail :focus-visible { outline-color: var(--citron); }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+
+  /* ================================================================ 8. Print */
+
+  /* The results page is the one thing people print. Keep the dark bands dark —
+     without print-color-adjust the browser drops the background and leaves
+     white text on white paper — and open every artist statement. */
+  @media print {
+    .no-print, .lumen-rail, .lumen-topbar { display: none !important; }
+    body { background: #fff; }
+    .card, .hero, .shadow-panel, .shadow-float { box-shadow: none !important; }
+    /* Drop the screen gutter but keep a hair of it, so text does not run to the
+       very edge of the printable area. */
+    .lumen-page, main { padding: 0 .5cm !important; max-width: none !important; }
+    .print-keep-colour, .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    details { display: block !important; }
+    details > summary { display: none !important; }
+    details > *:not(summary) { display: block !important; }
+    .statement-more { display: none !important; }
+  }
+
+}
+
+
