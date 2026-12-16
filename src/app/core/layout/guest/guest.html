@@ -1,0 +1,28 @@
+<!-- The same top bar as every other surface: .lumen-topbar owns the height,
+     the sticky behaviour and the gutter ramp. -->
+<header class="lumen-topbar">
+  <div class="mx-auto flex w-full max-w-page items-center gap-3">
+    <a href="index.html" class="flex min-w-0 items-center gap-3" aria-label="Lumen Awards home">
+      <app-logo />
+      <span class="min-w-0">
+            <span class="block font-display text-xl leading-none">lumen</span>
+            <span class="kicker-brand mt-1 block truncate text-stone-500">Call for entries</span>
+          </span>
+    </a>
+    <!-- Below sm the secondary link stands down entirely — it is repeated in
+         the closing band — and the primary shortens, so the wordmark keeps
+         its room instead of truncating to "lume". -->
+    <div class="ml-auto flex shrink-0 items-center gap-2">
+      <a href="signin.html" class="btn btn-ghost hidden sm:inline-flex">Sign in</a>
+      <a href="results.html" class="btn btn-secondary hidden sm:inline-flex">Past winners</a>
+      <a id="headerCta" href="results.html" class="btn btn-primary">
+        <span class="sm:hidden" data-cta-short="">Winners</span>
+        <span class="hidden sm:inline" data-cta-long="">See who won</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="enterHost">
+  <router-outlet />
+</main>

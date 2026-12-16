@@ -1,0 +1,821 @@
+<div data-state="pending" hidden>
+  <section class="print-keep-colour relative overflow-hidden bg-plum py-10 text-white sm:py-16">
+    <div class="noise pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -left-32 top-10 h-80 w-80 rounded-full bg-citron/10 blur-3xl" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-coral/10 blur-3xl" aria-hidden="true"></div>
+    <div class="lumen-page relative">
+      <p class="kicker kicker-accent" data-edition>2025 International Photo Awards</p>
+      <h1 class="mt-5 max-w-3xl font-display text-4xl leading-tight sm:text-6xl" data-tagline>The year the light went looking for us.</h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/70">
+        Judging is under way. Every entry is read by <span data-panel-size></span> jurors who score it
+        independently, without seeing each other's marks, before anything is decided. It takes the time it takes.
+      </p>
+      <p data-cd-headline class="mt-10 text-sm font-bold text-citron"></p>
+      <p class="sr-only"><span data-cd-headline></span>, on <span data-announce-date></span>.</p>
+      <div class="mt-3 grid max-w-lg grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3" aria-hidden="true">
+        <div class="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-center">
+          <span data-cd="days" class="block font-display text-3xl leading-none tabular-nums sm:text-4xl">–</span>
+          <span class="kicker kicker-on-dark mt-2 block">Days</span>
+        </div>
+        <div class="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-center">
+          <span data-cd="hours" class="block font-display text-3xl leading-none tabular-nums sm:text-4xl">–</span>
+          <span class="kicker kicker-on-dark mt-2 block">Hours</span>
+        </div>
+        <div class="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-center">
+          <span data-cd="mins" class="block font-display text-3xl leading-none tabular-nums sm:text-4xl">–</span>
+          <span class="kicker kicker-on-dark mt-2 block">Minutes</span>
+        </div>
+        <div class="rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-center">
+          <span data-cd="secs" class="block font-display text-3xl leading-none tabular-nums sm:text-4xl">–</span>
+          <span class="kicker kicker-on-dark mt-2 block">Seconds</span>
+        </div>
+      </div>
+      <dl class="mt-10 flex flex-wrap gap-x-10 gap-y-4 border-t border-white/15 pt-6 text-sm">
+        <div>
+          <dt class="kicker kicker-on-dark">Entries close</dt>
+          <dd class="mt-1 font-semibold" data-date="closes"></dd>
+        </div>
+        <div>
+          <dt class="kicker kicker-on-dark">Judging closes</dt>
+          <dd class="mt-1 font-semibold" data-date="judging"></dd>
+        </div>
+        <div>
+          <dt class="kicker kicker-on-dark">Winners published</dt>
+          <dd class="mt-1 font-semibold" data-date="announce"></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <section class="lumen-page">
+    <div class="section-head">
+      <div class="min-w-0">
+        <p class="kicker">What is public today</p>
+        <h2 class="section-title">The categories</h2>
+        <!-- The count is read rather than written out: an organizer can add
+             or retire a brief and this sentence has to keep telling the
+             truth. -->
+        <p class="section-note max-w-2xl" data-categories-note></p>
+      </div>
+    </div>
+    <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-pending-categories></div>
+  </section>
+  <section class="lumen-page">
+    <div class="section-head">
+      <div class="min-w-0">
+        <p class="kicker">Who decides</p>
+        <h2 class="section-title">The jury</h2>
+        <p class="section-note max-w-2xl">Curators, picture editors and photographers, each covering three categories. Scores stay private until the round closes.</p>
+      </div>
+    </div>
+    <div data-jury></div>
+  </section>
+  <section class="lumen-page">
+    <div class="card card-pad">
+      <p class="text-sm leading-relaxed text-stone-600">
+        Results appear here the moment the organizers publish them — the page you are reading now becomes the winners gallery.
+      </p>
+      <p class="no-print mt-3 text-xs text-stone-500">
+        Publish results from the console →
+        <a href="console/settings.html" class="font-bold underline underline-offset-4 transition hover:text-ink">Settings</a>
+      </p>
+    </div>
+  </section>
+</div>
+<div data-state="published">
+  <section class="print-keep-colour relative overflow-hidden bg-ink pt-10 text-white sm:pt-16">
+    <div class="noise pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="lumen-page relative">
+      <p class="kicker kicker-accent" data-edition>2025 International Photo Awards</p>
+      <h1 class="mt-5 max-w-3xl font-display text-4xl leading-tight sm:text-6xl" data-tagline>The year the light went looking for us.</h1>
+      <p class="mt-6 max-w-xl text-base leading-relaxed text-white/70" data-published-lede>30 awards across 6 categories, chosen by 7 jurors and published on 23 Oct 2025.</p>
+      <nav class="no-print mt-8 flex flex-wrap gap-2" aria-label="Jump to a category" data-jumps>
+        <a href="#cat-nature" class="btn btn-sm btn-on-dark rounded-full">Nature &amp; Landscape</a>
+        <a href="#cat-street" class="btn btn-sm btn-on-dark rounded-full">Street &amp; Portrait</a>
+        <a href="#cat-architecture" class="btn btn-sm btn-on-dark rounded-full">Architecture</a>
+        <a href="#cat-wildlife" class="btn btn-sm btn-on-dark rounded-full">Wildlife</a>
+        <a href="#cat-photojournalism" class="btn btn-sm btn-on-dark rounded-full">Photojournalism</a>
+        <a href="#cat-experimental" class="btn btn-sm btn-on-dark rounded-full">Experimental</a>
+      </nav>
+    </div>
+    <div data-hero-figure>
+      <figure class="relative">
+        <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Mother Tongue" loading="lazy" class="aspect-[4/3] w-full object-cover sm:aspect-[16/9] lg:aspect-[21/9]">
+        <div class="absolute inset-0 bg-gradient-to-t from-ink via-ink/55 to-ink/5" aria-hidden="true"></div>
+        <figcaption class="absolute inset-x-0 bottom-0">
+          <div class="lumen-page">
+            <span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span>
+            <p class="mt-3 font-display text-3xl leading-tight text-white sm:text-5xl">Mother Tongue</p>
+            <p class="mt-2 text-sm text-white/70">
+              Yusuf Demir · Istanbul, Turkiye · Nature &amp; Landscape
+            </p>
+          </div>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <!-- The archive control, in its own strip under the hero: the visitor who
+       has just read this edition's headline picture is the one who might
+       want an older one, and putting the select up in the hero would only
+       repeat the edition the eyebrow already names. It appears once a
+       second edition has been published — with one gallery there is
+       nowhere to go. -->
+  <section data-archive class="no-print border-b border-line bg-surface" hidden>
+    <div class="lumen-page flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+      <div class="min-w-0">
+        <p class="kicker">The archive</p>
+        <p class="mt-1 text-sm text-stone-600" data-archive-note></p>
+      </div>
+      <div class="flex min-w-0 items-center gap-3">
+        <label for="editionPick" class="kicker shrink-0">Edition</label>
+        <select id="editionPick" data-season class="field w-auto max-w-full"></select>
+      </div>
+    </div>
+  </section>
+  <div data-no-awards></div>
+  <div data-categories>
+    <section id="cat-nature" class="lumen-page scroll-under-bar">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">01 · Sponsored by Wander</p>
+          <h2 class="section-title">Nature &amp; Landscape</h2>
+          <p class="section-note max-w-2xl">The land, the water and the weather. We reward pictures that describe a place rather than decorate it.</p>
+        </div>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="grid gap-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Mother Tongue" loading="lazy" class="photo-image aspect-[3/2] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span></div>
+              <h3 class="mt-3 font-display text-xl leading-tight">Mother Tongue</h3>
+              <p class="mt-2 text-sm font-semibold">Yusuf Demir</p>
+              <p class="mt-0.5 text-xs text-stone-500">Istanbul, Turkiye</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">A pause in the movement of a city. I was drawn to the small distance between two people sharing the same platform, each held inside a different afternoon.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Iron Crossing" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-silver-soft text-silver"><span class="h-1.5 w-1.5 rounded-full" style="background:#9AA0A6"></span>Silver</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">Iron Crossing</h3>
+              <p class="mt-2 text-sm font-semibold">Amara Tanaka</p>
+              <p class="mt-0.5 text-xs text-stone-500">Durban, South Africa</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">A pause in the movement of a city. I was drawn to the small distance between two people sharing the same platform, each held inside a different afternoon.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Paper Moon" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-bronze-soft text-bronze"><span class="h-1.5 w-1.5 rounded-full" style="background:#B87333"></span>Bronze</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">Paper Moon</h3>
+              <p class="mt-2 text-sm font-semibold">Yusuf Mbele</p>
+              <p class="mt-0.5 text-xs text-stone-500">Istanbul, Turkiye</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">A pause in the movement of a city. I was drawn to the small distance between two people sharing the same platform, each held inside a different afternoon.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Glass House" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Glass House</h3>
+              <p class="mt-2 text-sm font-semibold">Rosa Lindqvist</p>
+              <p class="mt-0.5 text-xs text-stone-500">Cairo, Egypt</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">A pause in the movement of a city. I was drawn to the small distance between two people sharing the same platform, each held inside a different afternoon.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Blue Hour Swimmers" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Blue Hour Swimmers</h3>
+              <p class="mt-2 text-sm font-semibold">Hlengiwe Ndlovu</p>
+              <p class="mt-0.5 text-xs text-stone-500">Durban, South Africa</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">A pause in the movement of a city. I was drawn to the small distance between two people sharing the same platform, each held inside a different afternoon.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="cat-street" class="lumen-page scroll-under-bar">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">02 · The human condition</p>
+          <h2 class="section-title">Street &amp; Portrait</h2>
+          <p class="section-note max-w-2xl">Show us an unguarded, precise moment of human life. Evaluate storytelling, formal clarity and point of view — not technical polish alone.</p>
+        </div>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="grid gap-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Last Ferry" loading="lazy" class="photo-image aspect-[3/2] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span></div>
+              <h3 class="mt-3 font-display text-xl leading-tight">The Last Ferry</h3>
+              <p class="mt-2 text-sm font-semibold">Sam Bello</p>
+              <p class="mt-0.5 text-xs text-stone-500">Reykjavik, Iceland</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I photographed this place every week for a year. The picture I kept was the one where nothing happened.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Balcony at Midwinter" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-silver-soft text-silver"><span class="h-1.5 w-1.5 rounded-full" style="background:#9AA0A6"></span>Silver</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">The Balcony at Midwinter</h3>
+              <p class="mt-2 text-sm font-semibold">Nikolai Volkov</p>
+              <p class="mt-0.5 text-xs text-stone-500">Kumasi, Ghana</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I photographed this place every week for a year. The picture I kept was the one where nothing happened.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="A Quiet Argument" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-bronze-soft text-bronze"><span class="h-1.5 w-1.5 rounded-full" style="background:#B87333"></span>Bronze</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">A Quiet Argument</h3>
+              <p class="mt-2 text-sm font-semibold">Atlas Moreau</p>
+              <p class="mt-0.5 text-xs text-stone-500">Marseille, France</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I photographed this place every week for a year. The picture I kept was the one where nothing happened.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Cold Open" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Cold Open</h3>
+              <p class="mt-2 text-sm font-semibold">Malia Lindgren</p>
+              <p class="mt-0.5 text-xs text-stone-500">Alexandria, Egypt</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I photographed this place every week for a year. The picture I kept was the one where nothing happened.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Late Corridor" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Late Corridor</h3>
+              <p class="mt-2 text-sm font-semibold">Atlas Nasser</p>
+              <p class="mt-0.5 text-xs text-stone-500">Oaxaca, Mexico</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I photographed this place every week for a year. The picture I kept was the one where nothing happened.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="cat-architecture" class="lumen-page scroll-under-bar">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">03 · Form &amp; function</p>
+          <h2 class="section-title">Architecture</h2>
+          <p class="section-note max-w-2xl">Built space and the people who move through it. Interiors, exteriors and the seams between them.</p>
+        </div>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="grid gap-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Weight of Water" loading="lazy" class="photo-image aspect-[3/2] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span></div>
+              <h3 class="mt-3 font-display text-xl leading-tight">The Weight of Water</h3>
+              <p class="mt-2 text-sm font-semibold">Kenji Moreau</p>
+              <p class="mt-0.5 text-xs text-stone-500">Accra, Ghana</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">My grandmother has lived on this street since 1961. The light arrives at 4pm and leaves in under ten minutes.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Every Door Faces East" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-silver-soft text-silver"><span class="h-1.5 w-1.5 rounded-full" style="background:#9AA0A6"></span>Silver</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">Every Door Faces East</h3>
+              <p class="mt-2 text-sm font-semibold">Malia Chen</p>
+              <p class="mt-0.5 text-xs text-stone-500">Vancouver, Canada</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">My grandmother has lived on this street since 1961. The light arrives at 4pm and leaves in under ten minutes.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Meadow at Monsoon" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-bronze-soft text-bronze"><span class="h-1.5 w-1.5 rounded-full" style="background:#B87333"></span>Bronze</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">The Meadow at Monsoon</h3>
+              <p class="mt-2 text-sm font-semibold">Elin Halvorsen</p>
+              <p class="mt-0.5 text-xs text-stone-500">Tampere, Finland</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">My grandmother has lived on this street since 1961. The light arrives at 4pm and leaves in under ten minutes.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Sunlit Pause" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Sunlit Pause</h3>
+              <p class="mt-2 text-sm font-semibold">Jonas Okonkwo</p>
+              <p class="mt-0.5 text-xs text-stone-500">Manchester, UK</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">My grandmother has lived on this street since 1961. The light arrives at 4pm and leaves in under ten minutes.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Afternoon Prayer" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Afternoon Prayer</h3>
+              <p class="mt-2 text-sm font-semibold">Sam Okonkwo</p>
+              <p class="mt-0.5 text-xs text-stone-500">Manchester, UK</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">My grandmother has lived on this street since 1961. The light arrives at 4pm and leaves in under ten minutes.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="cat-wildlife" class="lumen-page scroll-under-bar">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">04 · Sponsored by Terra Fund</p>
+          <h2 class="section-title">Wildlife</h2>
+          <p class="section-note max-w-2xl">Animals on their own terms. Baiting, captive subjects and heavy compositing are disqualifying.</p>
+        </div>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="grid gap-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Low Tide, High Sun" loading="lazy" class="photo-image aspect-[3/2] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span></div>
+              <h3 class="mt-3 font-display text-xl leading-tight">Low Tide, High Sun</h3>
+              <p class="mt-2 text-sm font-semibold">Kenji Ndlovu</p>
+              <p class="mt-0.5 text-xs text-stone-500">Taipei, Taiwan</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">This series began as an argument with myself about what a landscape owes the person looking at it.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Static Bloom" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-silver-soft text-silver"><span class="h-1.5 w-1.5 rounded-full" style="background:#9AA0A6"></span>Silver</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">Static Bloom</h3>
+              <p class="mt-2 text-sm font-semibold">Kira Lindqvist</p>
+              <p class="mt-0.5 text-xs text-stone-500">Gothenburg, Sweden</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">This series began as an argument with myself about what a landscape owes the person looking at it.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Kitchen at Monsoon" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-bronze-soft text-bronze"><span class="h-1.5 w-1.5 rounded-full" style="background:#B87333"></span>Bronze</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">The Kitchen at Monsoon</h3>
+              <p class="mt-2 text-sm font-semibold">Kenji Watanabe</p>
+              <p class="mt-0.5 text-xs text-stone-500">Osaka, Japan</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">This series began as an argument with myself about what a landscape owes the person looking at it.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1444927714506-8492d94b4e3d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Marginalia" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Marginalia</h3>
+              <p class="mt-2 text-sm font-semibold">Dev Al-Sayed</p>
+              <p class="mt-0.5 text-xs text-stone-500">Beirut, Lebanon</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">This series began as an argument with myself about what a landscape owes the person looking at it.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Windbreak" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Windbreak</h3>
+              <p class="mt-2 text-sm font-semibold">Bruno Ndlovu</p>
+              <p class="mt-0.5 text-xs text-stone-500">Aarhus, Denmark</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">This series began as an argument with myself about what a landscape owes the person looking at it.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="cat-photojournalism" class="lumen-page scroll-under-bar">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">05 · Reportage &amp; essay</p>
+          <h2 class="section-title">Photojournalism</h2>
+          <p class="section-note max-w-2xl">Single frames that carry a story. Captions must be accurate; only global tonal edits are permitted.</p>
+        </div>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="grid gap-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Night Shift" loading="lazy" class="photo-image aspect-[3/2] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span></div>
+              <h3 class="mt-3 font-display text-xl leading-tight">Night Shift</h3>
+              <p class="mt-2 text-sm font-semibold">Priya Duru</p>
+              <p class="mt-0.5 text-xs text-stone-500">Kinshasa, DRC</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">Shot on expired film, developed in my kitchen. The colour shift is the weather of that summer, not a filter.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Frost Index" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-silver-soft text-silver"><span class="h-1.5 w-1.5 rounded-full" style="background:#9AA0A6"></span>Silver</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">Frost Index</h3>
+              <p class="mt-2 text-sm font-semibold">Anya Nair</p>
+              <p class="mt-0.5 text-xs text-stone-500">Valparaiso, Chile</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">Shot on expired film, developed in my kitchen. The colour shift is the weather of that summer, not a filter.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="A Room for Waiting" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-bronze-soft text-bronze"><span class="h-1.5 w-1.5 rounded-full" style="background:#B87333"></span>Bronze</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">A Room for Waiting</h3>
+              <p class="mt-2 text-sm font-semibold">Mateo Papadakis</p>
+              <p class="mt-0.5 text-xs text-stone-500">Palermo, Italy</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">Shot on expired film, developed in my kitchen. The colour shift is the weather of that summer, not a filter.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Salt and Iron" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Salt and Iron</h3>
+              <p class="mt-2 text-sm font-semibold">Patrice Qureshi</p>
+              <p class="mt-0.5 text-xs text-stone-500">Belem, Brazil</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">Shot on expired film, developed in my kitchen. The colour shift is the weather of that summer, not a filter.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Sixty Degrees North" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Sixty Degrees North</h3>
+              <p class="mt-2 text-sm font-semibold">Luca Ferrante</p>
+              <p class="mt-0.5 text-xs text-stone-500">Palermo, Italy</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">Shot on expired film, developed in my kitchen. The colour shift is the weather of that summer, not a filter.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section id="cat-experimental" class="lumen-page scroll-under-bar">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">06 · Process &amp; abstraction</p>
+          <h2 class="section-title">Experimental</h2>
+          <p class="section-note max-w-2xl">Camera-less work, alternative process, collage and generative technique. Tell us how it was made.</p>
+        </div>
+      </div>
+      <div class="mt-6 space-y-4">
+        <div class="grid gap-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1550537687-c91072c4792d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Marketplace at Monsoon" loading="lazy" class="photo-image aspect-[3/2] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-gold-soft text-gold"><span class="h-1.5 w-1.5 rounded-full" style="background:#C9A227"></span>Gold</span></div>
+              <h3 class="mt-3 font-display text-xl leading-tight">The Marketplace at Monsoon</h3>
+              <p class="mt-2 text-sm font-semibold">Sana Petrova</p>
+              <p class="mt-0.5 text-xs text-stone-500">Tbilisi, Georgia</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I wanted the frame to hold the sound of the room — the fan, the kettle, someone else's television.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="The Long Commute" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-silver-soft text-silver"><span class="h-1.5 w-1.5 rounded-full" style="background:#9AA0A6"></span>Silver</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">The Long Commute</h3>
+              <p class="mt-2 text-sm font-semibold">Hlengiwe Ferrante</p>
+              <p class="mt-0.5 text-xs text-stone-500">Kochi, India</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I wanted the frame to hold the sound of the room — the fan, the kettle, someone else's television.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Understory" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-bronze-soft text-bronze"><span class="h-1.5 w-1.5 rounded-full" style="background:#B87333"></span>Bronze</span></div>
+              <h3 class="mt-3 font-display text-lg leading-tight">Understory</h3>
+              <p class="mt-2 text-sm font-semibold">Patrice Duru</p>
+              <p class="mt-0.5 text-xs text-stone-500">Lagos, Nigeria</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I wanted the frame to hold the sound of the room — the fan, the kettle, someone else's television.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Corridor, First Frost" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Corridor, First Frost</h3>
+              <p class="mt-2 text-sm font-semibold">Anya Petrova</p>
+              <p class="mt-0.5 text-xs text-stone-500">Tbilisi, Georgia</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I wanted the frame to hold the sound of the room — the fan, the kettle, someone else's television.</p>
+              </details>
+            </div>
+          </article>
+          <article class="photo-card appear card flex flex-col overflow-hidden">
+            <div class="overflow-hidden bg-ink">
+              <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&amp;fit=crop&amp;w=1400&amp;q=85" alt="Nine Minutes of Rain" loading="lazy" class="photo-image aspect-square w-full object-cover">
+            </div>
+            <div class="card-pad flex flex-1 flex-col">
+              <div><span class="chip bg-teal-soft text-teal-ink"><span class="h-1.5 w-1.5 rounded-full" style="background:#347A76"></span>Honourable mention</span></div>
+              <h3 class="mt-3 font-display text-base leading-tight">Nine Minutes of Rain</h3>
+              <p class="mt-2 text-sm font-semibold">Ines Vidal</p>
+              <p class="mt-0.5 text-xs text-stone-500">Porto, Portugal</p>
+              <details class="mt-4 border-t border-line">
+                <summary class="kicker flex h-9 cursor-pointer items-center justify-between gap-3 transition hover:text-ink">
+                  <span>Artist statement</span>
+                  <span class="statement-more text-sm leading-none" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-1 text-sm leading-relaxed text-stone-600">I wanted the frame to hold the sound of the room — the fan, the kettle, someone else's television.</p>
+              </details>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="print-keep-colour relative overflow-hidden bg-plum py-10 text-white sm:py-16">
+    <div class="noise pointer-events-none absolute inset-0 opacity-50" aria-hidden="true"></div>
+    <div class="lumen-page relative">
+      <p class="kicker kicker-accent">The season</p>
+      <h2 class="section-title">By the numbers</h2>
+      <!-- The rule sits above each figure rather than beside it, so a row
+           that ends short never leaves a stroke in the gutter. -->
+      <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+        <div class="flex flex-col-reverse border-t border-white/15 pt-4">
+          <dt class="kicker kicker-on-dark mt-3">Entries received</dt>
+          <dd class="font-display text-4xl leading-none tabular-nums sm:text-5xl" data-stat="entries">48</dd>
+        </div>
+        <div class="flex flex-col-reverse border-t border-white/15 pt-4">
+          <dt class="kicker kicker-on-dark mt-3">Photographers</dt>
+          <dd class="font-display text-4xl leading-none tabular-nums sm:text-5xl" data-stat="photographers">48</dd>
+        </div>
+        <div class="flex flex-col-reverse border-t border-white/15 pt-4">
+          <dt class="kicker kicker-on-dark mt-3">Countries represented</dt>
+          <dd class="font-display text-4xl leading-none tabular-nums sm:text-5xl" data-stat="countries">27</dd>
+        </div>
+        <div class="flex flex-col-reverse border-t border-white/15 pt-4">
+          <dt class="kicker kicker-on-dark mt-3">Jurors</dt>
+          <dd class="font-display text-4xl leading-none tabular-nums sm:text-5xl" data-stat="judges">7</dd>
+        </div>
+        <div class="flex flex-col-reverse border-t border-white/15 pt-4">
+          <dt class="kicker kicker-on-dark mt-3">Categories</dt>
+          <dd class="font-display text-4xl leading-none tabular-nums sm:text-5xl" data-stat="categories">6</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+  <section class="lumen-page">
+    <div class="section-head">
+      <div class="min-w-0">
+        <p class="kicker">Take it with you</p>
+        <h2 class="section-title">A copy for the record</h2>
+        <p class="section-note max-w-2xl">The full gallery prints on plain paper, images and statements included.</p>
+      </div>
+      <button type="button" data-print class="btn btn-primary no-print">Print / save as PDF</button>
+    </div>
+    <p class="mt-8 border-t border-line pt-6 text-xs text-stone-500" data-colophon>Lumen Awards · 2025 International Photo Awards. Every photograph remains the copyright of its maker.</p>
+  </section>
+</div>

@@ -2,48 +2,20 @@
 <header class="lumen-topbar">
   <div class="mx-auto flex w-full max-w-page items-center gap-3">
     <a href="index.html" class="flex min-w-0 items-center gap-3" aria-label="Lumen Awards home">
-      <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-citron">
-        <img title="Logo" src="/logo.png" width="100%"/>
-      </span>
+     <app-logo />
       <span class="min-w-0">
             <span class="block font-display text-xl leading-none">lumen</span>
             <span class="kicker-brand mt-1 block truncate text-stone-500">Sign in</span>
           </span>
     </a>
-    <div class="ml-auto flex shrink-0 items-center gap-2">
-      <a href="results.html" class="btn btn-secondary hidden sm:inline-flex">Past winners</a>
-      <a href="index.html" class="btn btn-secondary">
-        <span class="sm:hidden">Enter</span><span class="hidden sm:inline">Enter the awards</span>
-      </a>
-    </div>
+<!--    <div class="ml-auto flex shrink-0 items-center gap-2">-->
+<!--      <a matButton="outlined" href="https://www.google.com/" target="_blank">Past winners</a>-->
+<!--      <a matButton="outlined" href="https://www.google.com/" target="_blank">Enter the awards</a>-->
+<!--    </div>-->
   </div>
 </header>
 
 <main id="main" tabindex="-1" class="mx-auto w-full max-w-page px-5 py-10 sm:px-8 sm:py-14 lg:px-10">
-  <div class="mx-auto max-w-md">
-    <section class="card card-pad">
-      <p class="kicker">Sign in</p>
-      <h1 class="mt-1 font-display text-3xl leading-tight">Welcome back</h1>
-      <p class="mt-2 text-sm leading-relaxed text-stone-600">Organizers, jurors and photographers all sign in here, and each goes straight to their own portal.</p>
-
-      <form id="signinForm" class="mt-6" novalidate>
-
-        <mat-form-field class="w-full">
-          <mat-label>Email</mat-label>
-          <input matInput type="email" name="email" autocomplete="username">
-        </mat-form-field>
-
-        <mat-form-field class="w-full">
-          <mat-label>Password</mat-label>
-          <input matInput type="password" name="password" autocomplete="current-password">
-        </mat-form-field>
-
-<!--        <button type="submit" class="btn btn-primary btn-block mt-6">Sign in</button>-->
-        <button matButton="filled">Basic</button>
-      </form>
-
-      <p class="mt-5 text-sm text-stone-600">New photographer? <a href="register.html" data-register-link class="font-bold text-ink underline">Create an account</a></p>
-    </section>
-  </div>
+  <router-outlet />
 </main>
 

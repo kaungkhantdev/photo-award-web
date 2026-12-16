@@ -26,6 +26,23 @@ html {
     filled-focus-active-indicator-height: 0,
     filled-focus-label-text-color: var(--ink),
   ));
+  @include mat.button-overrides((
+    // filled (Sign in)
+    filled-container-color: var(--ink),
+    filled-label-text-color: #fff,
+    filled-container-shape: 12px,
+    filled-label-text-weight: 700,
+
+    // outlined (header links)
+    outlined-container-shape: 12px,          // corner radius
+    outlined-outline-color: var(--line),     // border colour
+    outlined-outline-width: 1px,             // border width
+    outlined-label-text-color: var(--ink),   // text colour
+    outlined-label-text-weight: 700,
+    outlined-label-text-tracking: normal,
+    outlined-horizontal-padding: 16px,
+    outlined-container-height: 40px,
+  ));
 }
 
 body {
@@ -43,7 +60,7 @@ body {
 
   // Reset the user agent margin.
   margin: 0;
-  height: 100%;
+  min-height: 100%;
 }
 
 .mat-mdc-form-field .mat-mdc-text-field-wrapper.mdc-text-field--filled {
@@ -54,3 +71,6 @@ body {
 .mat-mdc-form-field.mat-focused .mat-mdc-text-field-wrapper.mdc-text-field--filled {
   box-shadow: inset 0 0 0 1px var(--ink);
 }
+
+.mat-mdc-outlined-button:not(:disabled) { background: #fff; }
+.mat-mdc-outlined-button:not(:disabled):hover { background: var(--fog); }

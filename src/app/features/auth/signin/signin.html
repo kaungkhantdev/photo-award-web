@@ -1,0 +1,24 @@
+<div class="mx-auto max-w-md">
+  <section class="card card-pad">
+    <p class="kicker">Sign in</p>
+    <h1 class="mt-1 font-display text-3xl leading-tight">Welcome back</h1>
+    <p class="mt-2 text-sm leading-relaxed text-stone-600">Organizers, jurors and photographers all sign in here, and each goes straight to their own portal.</p>
+
+    <form id="signinForm" class="mt-6" novalidate>
+
+      <mat-form-field class="w-full">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" name="email" autocomplete="username">
+      </mat-form-field>
+
+      <mat-form-field class="w-full">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" name="password" autocomplete="current-password">
+      </mat-form-field>
+
+      <button matButton="filled" class="w-full">Sign in</button>
+    </form>
+
+    <p class="mt-5 text-sm text-stone-600">New photographer? <a href="register.html" data-register-link class="font-bold text-ink underline">Create an account</a></p>
+  </section>
+</div>
