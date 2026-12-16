@@ -1,7 +1,9 @@
 import { Component } from '@angular/core';
+import { AwardBadge } from '../../../shared/award-badge/award-badge';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [AwardBadge, RouterLink],
   selector: 'app-entrant',
   styleUrl: './entrant.css',
   templateUrl: './entrant.html',

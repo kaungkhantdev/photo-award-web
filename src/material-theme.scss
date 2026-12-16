@@ -45,6 +45,21 @@ html {
   ));
 }
 
+// The portal rail (core/layout/main) is a mat-sidenav dressed as the plum
+// rail: square, rail-width, white text, and the same scrim the ui-kit used.
+.lumen-shell {
+  @include mat.sidenav-overrides((
+    container-background-color: var(--plum),
+    container-text-color: #fff,
+    container-width: var(--lumen-rail),
+    container-shape: 0,
+    container-divider-color: rgba(255, 255, 255, .1),
+    content-background-color: var(--canvas),
+    content-text-color: var(--ink),
+    scrim-color: rgba(26, 25, 23, .45),
+  ));
+}
+
 body {
   // Default the application to a light color theme. This can be changed to
   // `dark` to enable the dark color theme, or to `light dark` to defer to the

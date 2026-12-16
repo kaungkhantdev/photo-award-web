@@ -2,7 +2,7 @@
      the sticky behaviour and the gutter ramp. -->
 <header class="lumen-topbar">
   <div class="mx-auto flex w-full max-w-page items-center gap-3">
-    <a href="index.html" class="flex min-w-0 items-center gap-3" aria-label="Lumen Awards home">
+    <a routerLink="/" class="flex min-w-0 items-center gap-3" aria-label="Lumen Awards home">
       <app-logo />
       <span class="min-w-0">
             <span class="block font-display text-xl leading-none">lumen</span>
@@ -13,12 +13,8 @@
          the closing band — and the primary shortens, so the wordmark keeps
          its room instead of truncating to "lume". -->
     <div class="ml-auto flex shrink-0 items-center gap-2">
-      <a href="signin.html" class="btn btn-ghost hidden sm:inline-flex">Sign in</a>
-      <a href="results.html" class="btn btn-secondary hidden sm:inline-flex">Past winners</a>
-      <a id="headerCta" href="results.html" class="btn btn-primary">
-        <span class="sm:hidden" data-cta-short="">Winners</span>
-        <span class="hidden sm:inline" data-cta-long="">See who won</span>
-      </a>
+      <a routerLink="entrant" class="btn btn-secondary hidden sm:inline-flex">Entrant</a>
+      <a routerLink="result" class="btn btn-secondary hidden sm:inline-flex">Past winners</a>
     </div>
   </div>
 </header>

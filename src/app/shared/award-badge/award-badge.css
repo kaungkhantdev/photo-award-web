@@ -1,0 +1,101 @@
+/* The metal ramp each place shades its seal with — highlight, body, shadow.
+   The shadow stop is the place's own ink token, so a badge and a place chip
+   are the same metal. */
+:host(.award-gold) {
+  --metal-light: #f2d77e;
+  --metal-base: #c9a227;
+  --metal-deep: var(--gold);
+}
+:host(.award-silver) {
+  --metal-light: #eef0f2;
+  --metal-base: #9aa0a6;
+  --metal-deep: #5b6066;
+}
+:host(.award-bronze) {
+  --metal-light: #ebb287;
+  --metal-base: #b87333;
+  --metal-deep: var(--bronze);
+}
+:host(.award-honorable) {
+  --metal-light: var(--teal-soft);
+  --metal-base: var(--teal);
+  --metal-deep: var(--teal-ink);
+}
+
+/* It sits on a photograph, so the drop shadow is what separates a pale silver
+   seal from a pale sky. */
+:host {
+  display: block;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  filter: drop-shadow(0 6px 10px rgba(26, 25, 23, 0.35));
+  transform-origin: 50% 30%;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* The width steps down with the tier, the same way the photo crop does. */
+:host(.award-badge-lg) {
+  width: 6.5rem;
+}
+:host(.award-badge-md) {
+  width: 5.5rem;
+}
+:host(.award-badge-sm) {
+  width: 4.75rem;
+}
+/* An icon beside a label rather than a seal on a photograph: the lettering is
+   too small to read at this size, so the shape and metal carry it. */
+:host(.award-badge-xs) {
+  width: 2.75rem;
+  filter: drop-shadow(0 2px 3px rgba(26, 25, 23, 0.18));
+}
+@media (min-width: 640px) {
+  :host(.award-badge-lg) {
+    width: 7.5rem;
+  }
+}
+
+:host-context(.photo-card:hover) {
+  transform: rotate(-6deg) scale(1.04);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.stop-light {
+  stop-color: var(--metal-light);
+}
+.stop-base {
+  stop-color: var(--metal-base);
+}
+.stop-deep {
+  stop-color: var(--metal-deep);
+}
+.fill-base {
+  fill: var(--metal-base);
+}
+.fill-deep {
+  fill: var(--metal-deep);
+}
+.stroke-base {
+  stroke: var(--metal-base);
+}
+.stroke-light {
+  stroke: var(--metal-light);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    transition: none;
+  }
+}
+
+@media print {
+  :host {
+    filter: none;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

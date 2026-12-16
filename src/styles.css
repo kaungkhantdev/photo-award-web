@@ -102,6 +102,21 @@ body {
 
   .lumen-main { min-width: 0; flex: 1; }
 
+  /* The Angular portal shell is Material's sidenav (core/layout/main), which
+     docks the rail and owns the off-canvas drawer, scrim, Escape and focus
+     trap — so it does not use .lumen-app, .lumen-rail or .lumen-main above,
+     whose fixed position and margin would fight it. Full height, so the
+     content pane is the scroller and the sticky top bar sticks inside it. */
+  .lumen-shell { height: 100vh; height: 100dvh; }
+  .lumen-sidenav-inner {
+    display: flex;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.25rem;
+  }
+  .lumen-sidenav :focus-visible { outline-color: var(--citron); }
+
   .lumen-topbar {
     position: sticky;
     top: 0;
@@ -157,6 +172,22 @@ body {
   }
   /* Cards that hold their own content pad themselves; cards that host a table
      or an empty state stay bare and let the child pad. */
+  /* A card the whole of which is one link. The link is a real <a> on the
+     card's title — a routerLink on the <article> itself takes focus but
+     ignores Enter, has no href to open in a new tab, and reads as an article —
+     and its ::after is stretched over the card so a click anywhere lands on
+     it. Wrapping the whole card in the <a> instead would make the fee, the
+     limit and the lead judge one run-on link name. */
+  .card-stretch {
+    position: relative;
+    transition: box-shadow .2s ease, transform .2s ease;
+  }
+  .card-stretch:hover { box-shadow: 0 12px 36px rgba(33, 30, 24, .12); transform: translateY(-2px); }
+  .card-stretch-link { color: inherit; text-decoration: none; }
+  .card-stretch-link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  /* The ring goes round the card the link stands for, not round the title. */
+  .card-stretch-link:focus-visible { outline: none; }
+  .card-stretch:has(.card-stretch-link:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; }
   .card-pad { padding: 1rem; }
   @media (min-width: 640px) { .card-pad { padding: 1.25rem; } }
 

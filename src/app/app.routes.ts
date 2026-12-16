@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { Auth } from './core/layout/auth/auth';
 import { Guest } from './core/layout/guest/guest';
+import { Main } from './core/layout/main/main';
 
 export const routes: Routes = [
   {
@@ -17,5 +18,10 @@ export const routes: Routes = [
     path: '',
     component: Guest,
     loadChildren: () => import('./features/guest/guest.routes').then((m) => m.guestRoutes)
+  },
+  {
+    path: 'console',
+    component: Main,
+    loadChildren: () => import('./features/entrant/entrant.routes').then((m) => m.entrantRoutes)
   }
 ];
