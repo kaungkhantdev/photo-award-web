@@ -1,0 +1,76 @@
+/* The same stepper as the ui-kit's ui.stepper (css/lumen.css). Equal columns,
+   left-aligned, so each stage's text starts under its own dot. */
+:host { display: block; }
+
+.stepper {
+  --dot: 1.75rem;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  /* The gap does two jobs: it keeps a long name ("Statement") off the next
+     column's text on a phone, and it is the space between a line's end and
+     the next dot. */
+  column-gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.stepper-sm { --dot: 1.25rem; }
+.stepper-step { min-width: 0; overflow-wrap: anywhere; }
+
+/* The line runs from a dot to the end of its column, so each stage owns the
+   stretch of track that leads out of it: solid once the stage is done,
+   half-drawn while it is in progress. */
+.stepper-track { display: flex; align-items: center; gap: 0.5rem; }
+.stepper-dot {
+  display: grid;
+  flex: none;
+  width: var(--dot);
+  height: var(--dot);
+  place-items: center;
+  border-radius: 9999px;
+  background: var(--line);
+  color: #fff;
+}
+.stepper-tick {
+  width: 50%;
+  height: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stepper-line { flex: 1 1 auto; height: 3px; border-radius: 9999px; background: var(--line); }
+
+.stepper-step.done .stepper-dot,
+.stepper-step.done .stepper-line { background: var(--citron-ink); }
+.stepper-step.current .stepper-dot { background: #fff; box-shadow: inset 0 0 0 2px var(--ink); }
+.stepper-step.current .stepper-dot::after {
+  content: '';
+  width: 50%;
+  height: 50%;
+  border-radius: 9999px;
+  background: var(--ink);
+}
+.stepper-step.current .stepper-line {
+  background: linear-gradient(to right, var(--ink) 50%, var(--line) 50%);
+}
+
+.stepper-num { margin-top: 0.75rem; }
+.stepper-title {
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.stepper-status { margin-top: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--muted); }
+.stepper-step.done .stepper-status { color: var(--citron-ink); }
+.stepper-step.current .stepper-status { color: var(--ink); }
+
+/* On an entry card the stepper shares the width with three columns of text,
+   so everything steps down a size. */
+.stepper-sm .stepper-num { margin-top: 0.5rem; }
+.stepper-sm .stepper-title { font-size: 0.75rem; }
+.stepper-sm .stepper-status { font-size: 0.625rem; }

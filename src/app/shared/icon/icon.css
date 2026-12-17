@@ -1,0 +1,7 @@
+/* MatIcon is 24px by default; the rail's icons are 20px. Set here rather than
+   with Tailwind's h-5/w-5, because Material's own (unlayered) styles outrank
+   Tailwind's layered utilities. */
+mat-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}

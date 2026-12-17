@@ -1,0 +1,26 @@
+<ol class="stepper" [class.stepper-sm]="size() === 'sm'" [attr.aria-label]="label() ?? null">
+  @for (item of items(); track $index) {
+    <li
+      class="stepper-step"
+      [class.done]="item.state === 'done'"
+      [class.current]="item.state === 'current'"
+      [attr.aria-current]="item.state === 'current' ? 'step' : null"
+    >
+      <div class="stepper-track" aria-hidden="true">
+        <span class="stepper-dot">
+          @if (item.state === 'done') {
+            <svg viewBox="0 0 24 24" class="stepper-tick">
+              <path d="m5 12.5 4.5 4.5L19 7.5" />
+            </svg>
+          }
+        </span>
+        @if (!item.last) {
+          <span class="stepper-line"></span>
+        }
+      </div>
+<!--      <p class="kicker stepper-num">Step {{ $index + 1 }}</p>-->
+      <p class="stepper-title stepper-num">{{ item.name }}</p>
+      <p class="stepper-status">{{ item.status }}</p>
+    </li>
+  }
+</ol>

@@ -458,18 +458,54 @@ body {
   .score-btn:hover { background: var(--fog); }
   .score-btn.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-  .step {
-    flex: 1 1 0%;
-    border-radius: 9999px;
-    background: var(--fog);
-    padding: .375rem .5rem;
-    text-align: center;
-    font-size: .625rem;
-    font-weight: 700;
-    color: var(--muted);
+  /* The step strip is the <app-stepper> component (shared/stepper), styled in
+     its own stylesheet. */
+
+  /* Facts about one record, label left and value right, one per ruled row.
+     A long value wraps under its own column rather than pushing the label
+     out. Same as the ui-kit's .detail-list. */
+  .detail-list {
+    margin-top: .5rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: #fff;
   }
-  .step.done { background: var(--citron); color: var(--ink); }
-  .step.current { background: var(--ink); color: #fff; }
+  .detail-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .625rem .875rem;
+  }
+  .detail-row + .detail-row { border-top: 1px solid var(--line); }
+  .detail-row dt { flex: none; font-size: .75rem; color: var(--muted); }
+  .detail-row dd { min-width: 0; margin: 0; font-size: .875rem; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+
+  /* Somebody's own words, set apart from the interface around them: the
+     display face, and a rule in the brand accent. */
+  .statement {
+    margin: 0;
+    border-left: 3px solid var(--citron);
+    padding-left: 1rem;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.125rem;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+
+  /* A note the reader should know but need not act on. Teal, because teal is
+     informational — amber is for "needs attention". */
+  .callout {
+    display: flex;
+    align-items: flex-start;
+    gap: .625rem;
+    border-radius: .75rem;
+    background: var(--teal-soft);
+    padding: .75rem .875rem;
+    font-size: .75rem;
+    line-height: 1.55;
+    color: var(--teal-ink);
+  }
 
   /* ============================================ 7. Imagery, motion, overlays */
 

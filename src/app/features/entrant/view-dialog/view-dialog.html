@@ -1,0 +1,73 @@
+<div mat-dialog-title>
+  <div class="mb-5 flex items-start justify-between gap-4">
+    <div class="min-w-0">
+      <p class="kicker">ST-0347 · Street &amp; Portrait</p>
+      <h3 id="lumen-modal-title" class="mt-1 font-display text-2xl leading-tight">The Foundry at Monsoon</h3>
+    </div>
+    <button mat-dialog-close type="button" data-close class="btn-icon btn-icon-quiet" aria-label="Close">
+      <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true">
+        <path d="m6 6 12 12M18 6 6 18"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+<mat-dialog-content class="mat-typography">
+  <div>
+    <div data-modal-body>
+      <!-- Photo -->
+      <div class="relative overflow-hidden rounded-2xl bg-ink">
+        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"
+             alt="The Foundry at Monsoon" loading="lazy" class="aspect-[4/3] w-full object-cover">
+      </div>
+
+      <!-- Status (an award badge sits on the photo corner once results are published) -->
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span class="chip bg-amber-soft text-amber-ink">In review</span>
+      </div>
+
+      <!-- Progress: done / current / not reached -->
+      <app-stepper class="mt-4" [steps]="stages" [current]="stage('in_review')" label="Submission progress" />
+
+      <!-- The photographer's own words lead the details, set as a quote. -->
+      <figure class="mt-6">
+        <figcaption class="kicker">Artist statement</figcaption>
+        <blockquote class="statement mt-2">
+          I photographed this place every week for a year. The picture I kept was the one where nothing happened.
+        </blockquote>
+      </figure>
+
+      <!-- Facts, in two titled groups -->
+      <section class="mt-5">
+        <h4 class="kicker">The photograph</h4>
+        <dl class="detail-list">
+          <div class="detail-row"><dt>Category</dt><dd>Street &amp; Portrait</dd></div>
+          <div class="detail-row"><dt>Location</dt><dd>Cairo, Egypt</dd></div>
+          <div class="detail-row"><dt>Captured</dt><dd>18 Jan 2026</dd></div>
+          <div class="detail-row"><dt>Equipment</dt><dd>Hasselblad 500C/M · 80mm</dd></div>
+        </dl>
+      </section>
+
+      <section class="mt-5">
+        <h4 class="kicker">Your entry</h4>
+        <dl class="detail-list">
+          <div class="detail-row"><dt>Submitted</dt><dd>19 Aug 2026</dd></div>
+          <div class="detail-row"><dt>Entry fee</dt><dd>$25 · marked paid</dd></div>
+        </dl>
+        <!-- The payment disclosure sits under the fee it explains. Keep it:
+             no money moves in this app, and the screen has to say so. -->
+        <p class="mt-2 px-1 text-xs leading-relaxed text-stone-500">
+          Marked paid, with no order on file: the ledger only holds checkouts made in this browser, and this
+          entry came with the demo data.
+        </p>
+      </section>
+
+      <p class="callout mt-5">
+        <app-icon name="info" />
+        <span>Judges score privately. Nothing from the jury is shown here until the organizers publish the results.</span>
+      </p>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton="outlined" mat-dialog-close>Close</button>
+</mat-dialog-actions>

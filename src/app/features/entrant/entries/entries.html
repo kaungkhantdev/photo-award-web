@@ -1,1 +1,49 @@
-<p>entries works!</p>
+<main id="main" class="lumen-page" tabindex="-1">
+  <section>
+    <div class="section-head">
+      <div class="min-w-0">
+        <p class="kicker">Your work</p>
+        <h2 class="section-title">My submissions</h2>
+      </div>
+      <div data-start-slot></div>
+    </div>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-entries>
+      <article class="photo-card appear card flex flex-col overflow-hidden">
+        <div class="relative aspect-[4/3] overflow-hidden bg-fog">
+          <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Foundry at Monsoon" loading="lazy" class="photo-image h-full w-full object-cover">
+          <div class="absolute left-4 top-4 flex flex-wrap items-center gap-1.5 sm:left-5 sm:top-5">
+            <span class="chip bg-amber-soft text-amber-ink">In review</span>
+          </div>
+        </div>
+        <div class="card-pad flex flex-1 flex-col">
+          <p class="kicker">ST-0347 · Street &amp; Portrait</p>
+          <h3 class="mt-1 font-display text-xl leading-tight">The Foundry at Monsoon</h3>
+          <p class="mt-1.5 text-xs text-stone-500">Submitted 19 Aug 2026 · $25 · marked paid</p>
+          <app-stepper class="my-4" [steps]="stages" [current]="stage('in_review')" size="sm" label="Submission progress" />
+          <div class="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <button matButton="outlined" (click)="openDialog()">View</button>
+            <button type="button" data-act="withdraw" data-id="entry_2026_68" class="btn btn-quiet-danger btn-sm ml-auto">Withdraw</button>
+          </div>
+        </div>
+      </article>
+      <article class="photo-card appear card flex flex-col overflow-hidden">
+        <div class="relative aspect-[4/3] overflow-hidden bg-fog">
+          <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Between Stations" loading="lazy" class="photo-image h-full w-full object-cover">
+          <div class="absolute left-4 top-4 flex flex-wrap items-center gap-1.5 sm:left-5 sm:top-5">
+            <span class="chip bg-amber-soft text-amber-ink">In review</span>
+          </div>
+        </div>
+        <div class="card-pad flex flex-1 flex-col">
+          <p class="kicker">NA-0280 · Nature &amp; Landscape</p>
+          <h3 class="mt-1 font-display text-xl leading-tight">Between Stations</h3>
+          <p class="mt-1.5 text-xs text-stone-500">Submitted 26 Jul 2026 · $25 · marked paid</p>
+          <app-stepper class="my-4" [steps]="stages" [current]="stage('in_review')" size="sm" label="Submission progress" />
+          <div class="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <button matButton="outlined" (click)="openDialog()">View</button>
+            <button type="button" data-act="withdraw" data-id="entry_2026_1" class="btn btn-quiet-danger btn-sm ml-auto">Withdraw</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>

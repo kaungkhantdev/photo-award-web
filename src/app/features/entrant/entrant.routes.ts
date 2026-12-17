@@ -6,11 +6,11 @@ export const entrantRoutes: Routes = [
     children: [
       {
         path: '',
-        title: 'Dashboard',
-        loadComponent: () => import('./dashboard/dashboard').then((m) => m.Dashboard),
+        title: 'Overview',
+        loadComponent: () => import('./overview/overview').then((m) => m.Overview),
       },
       {
-        path: 'entries',
+        path: 'entry',
         title: 'Entries',
         loadComponent: () => import('./entries/entries').then((m) => m.Entries),
       },
