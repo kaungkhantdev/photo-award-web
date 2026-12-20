@@ -12,16 +12,27 @@ export const routes: Routes = [
   {
     path: 'auth',
     component: Auth,
-    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.authRoutes)
+    loadChildren: () => import('./features/auth/auth.routes').then((m) => m.authRoutes),
   },
   {
     path: '',
     component: Guest,
-    loadChildren: () => import('./features/guest/guest.routes').then((m) => m.guestRoutes)
+    loadChildren: () => import('./features/guest/guest.routes').then((m) => m.guestRoutes),
   },
   {
     path: 'console',
     component: Main,
-    loadChildren: () => import('./features/entrant/entrant.routes').then((m) => m.entrantRoutes)
-  }
+    children: [
+      {
+        path: 'entrant',
+        loadChildren: () =>
+          import('./features/entrant/entrant.routes').then((m) => m.entrantRoutes),
+      },
+      {
+        path: 'judge',
+        loadChildren: () =>
+          import('./features/judge/judge.routes').then(m => m.judgeRoutes),
+      }
+    ],
+  },
 ];

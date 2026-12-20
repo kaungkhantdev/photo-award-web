@@ -8,11 +8,13 @@ import { Logo } from '../../../shared/logo/logo';
 import { MatButton } from '@angular/material/button';
 import { NavSection, RailNav } from '../../../shared/rail-nav/rail-nav';
 import { ENTRANT_NAV } from '../../../features/entrant/entrant.nav';
+import { JUDGE_NAV } from '../../../features/judge/judge.nav';
 
 const DOCKED = '(min-width: 1024px)'; // Tailwind's lg
 
-const NAV_BY_PORTAL: Record<string, readonly NavSection[]> = {
-  entrant: ENTRANT_NAV,
+const PORTALS: Record<string, { name: string; nav: readonly NavSection[] }> = {
+  entrant: { name: 'Entrant portal', nav: ENTRANT_NAV },
+  judge: { name: 'Judge workspace', nav: JUDGE_NAV },
 };
 
 @Component({
@@ -47,8 +49,9 @@ export class Main {
   protected readonly currentUri = computed(() => this.segments()[2] ?? ''); // "entrant"
   protected readonly activeUri = computed(() => this.segments()[3] ?? ''); // "entries", or "" on the dashboard
 
-  /** The current portal's nav; empty for a portal that has none yet. */
-  protected readonly nav = computed(() => NAV_BY_PORTAL[this.currentUri()] ?? []);
+  // replace the existing nav computed with these two
+  protected readonly portal = computed(() => PORTALS[this.currentUri()]);
+  protected readonly nav = computed(() => this.portal()?.nav ?? []);
 
   ngOnInit() {
     this.router.events
@@ -60,4 +63,6 @@ export class Main {
         if (!this.desktop()) this.rail().close();
       });
   }
+
+  protected readonly console = console;
 }

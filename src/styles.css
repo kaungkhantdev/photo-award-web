@@ -162,6 +162,27 @@ body {
   .sticky-under-bar { position: sticky; top: var(--lumen-header); z-index: 20; }
   .scroll-under-bar { scroll-margin-top: calc(var(--lumen-header) + 1.25rem); }
 
+  /* A side column that stays beside a long one — the judge's scorecard next to
+     the photograph. From xl, where it is a column of its own, it sticks under
+     the top bar, capped to the window and scrolling inside only when it is
+     taller than that, so its Save button never sits below the fold of a short
+     window. The bleed (padding out, margin back) gives the cards inside room
+     for their shadow, which the scroll box would otherwise clip. Needs its grid
+     row aligned to start, or the column is as tall as the row and has nowhere
+     to stick. */
+  @media (min-width: 1280px) {
+    .sticky-panel {
+      position: sticky;
+      top: calc(var(--lumen-header) + 1rem);
+      max-height: calc(100vh - var(--lumen-header) - 1rem);
+      overflow-y: auto;
+      margin: -.5rem -1.25rem -2rem;
+      padding: .5rem 1.25rem 2rem;
+      scrollbar-width: thin;
+      scrollbar-color: #C9C5B8 transparent;
+    }
+  }
+
   /* ============================================================= 2. Surfaces */
 
   .card {
@@ -377,6 +398,9 @@ body {
   }
   .chip-toggle:hover { background: var(--fog); }
   .chip-toggle.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  /* The compact step, for filters packed into a narrow panel: 32px still
+     clears the 24px minimum target (WCAG 2.2, 2.5.8) with room to spare. */
+  .chip-toggle-sm { min-height: 2rem; padding: 0 .75rem; gap: .3125rem; }
 
   /* ================================================================= 5. Data */
 
@@ -444,19 +468,27 @@ body {
   .queue-card:hover { border-color: #C9C5B8; }
   .queue-card.active { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
 
-  .score-btn {
-    display: grid;
-    place-items: center;
-    min-height: 2.25rem;
-    border-radius: .625rem;
+  /* An entry in the judge's queue: the photograph first, since that is what
+     a juror recognises, then its title and where it stands. The whole tile is
+     the link. .active marks the entry the juror has just come back from. */
+  .entry-tile {
+    display: block;
+    overflow: hidden;
+    border-radius: .75rem;
     border: 1px solid var(--line);
     background: #fff;
-    font-size: .8125rem;
-    font-weight: 700;
-    transition: background-color .12s ease, border-color .12s ease, color .12s ease;
+    transition: border-color .15s ease, box-shadow .15s ease;
   }
-  .score-btn:hover { background: var(--fog); }
-  .score-btn.selected { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .entry-tile:hover { border-color: #C9C5B8; box-shadow: 0 8px 24px rgba(33, 30, 24, .08); }
+  .entry-tile.active { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+  /* When the tile holds its link rather than being one (the shortlist, where it
+     also holds a remove button), the focus ring goes on the tile: on the link
+     inside, the tile's rounded clip would cut it off at the edges. */
+  .entry-tile > a:focus-visible { outline: none; }
+  .entry-tile:has(> a:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  /* The scorecard's 1–10 keys are a mat-button-toggle-group, styled as
+     `.score-grid` in material-theme.scss beside the other Material overrides. */
 
   /* The step strip is the <app-stepper> component (shared/stepper), styled in
      its own stylesheet. */

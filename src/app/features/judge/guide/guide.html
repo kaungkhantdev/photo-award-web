@@ -1,0 +1,125 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <section class="card card-pad">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">The rubric</p>
+          <h2 class="section-title">What you are scoring</h2>
+          <p class="section-note max-w-2xl">
+            Three criteria, each scored from 1 to 10. The weights are fixed for the season
+            and are the same for every juror and every category.
+          </p>
+        </div>
+      </div>
+      <!-- Weight first and large, beside the criterion it belongs to: it is the
+           one thing that differs between the three, and on a full-width row the
+           old chip sat a screen's width from its label. The bar shows each share
+           of the hundred, so the split reads before the numbers do. -->
+      <ul class="mt-5 grid gap-3 md:grid-cols-3" aria-label="Criteria and their weights">
+        <li class="card-inset flex flex-col">
+          <p class="flex items-baseline gap-2">
+            <span class="font-display text-4xl leading-none tabular-nums">40%</span>
+            <span class="text-xs text-stone-500">of the score</span>
+          </p>
+          <span aria-hidden="true" class="mt-3 block h-1.5 overflow-hidden rounded-full bg-line">
+            <span class="block h-full rounded-full bg-ink" style="width:40%"></span>
+          </span>
+          <p class="mt-4 text-sm font-bold">Visual impact</p>
+          <p class="mt-1 text-xs leading-relaxed text-stone-500">Does it hold you before you understand it?</p>
+        </li>
+        <li class="card-inset flex flex-col">
+          <p class="flex items-baseline gap-2">
+            <span class="font-display text-4xl leading-none tabular-nums">35%</span>
+            <span class="text-xs text-stone-500">of the score</span>
+          </p>
+          <span aria-hidden="true" class="mt-3 block h-1.5 overflow-hidden rounded-full bg-line">
+            <span class="block h-full rounded-full bg-ink" style="width:35%"></span>
+          </span>
+          <p class="mt-4 text-sm font-bold">Originality</p>
+          <p class="mt-1 text-xs leading-relaxed text-stone-500">Have we seen this picture before?</p>
+        </li>
+        <li class="card-inset flex flex-col">
+          <p class="flex items-baseline gap-2">
+            <span class="font-display text-4xl leading-none tabular-nums">25%</span>
+            <span class="text-xs text-stone-500">of the score</span>
+          </p>
+          <span aria-hidden="true" class="mt-3 block h-1.5 overflow-hidden rounded-full bg-line">
+            <span class="block h-full rounded-full bg-ink" style="width:25%"></span>
+          </span>
+          <p class="mt-4 text-sm font-bold">Category fit</p>
+          <p class="mt-1 text-xs leading-relaxed text-stone-500">Does it answer the brief?</p>
+        </li>
+      </ul>
+      <p class="kicker mt-6">The weighted average</p>
+      <p class="mt-2 text-sm leading-relaxed text-stone-600">
+        Your ten-point marks are multiplied by the weights above and added together, so the
+        criterion carrying the most weight moves the figure most.
+        <span data-worked-example>Score 8 for visual impact, 6 for originality and 9 for category fit, and the picture lands at 7.5 out of 10.</span>
+        A scorecard cannot be saved until every criterion carries a number, and the
+        entry’s final standing is the average of all
+        <span class="tabular-nums" data-jurors-needed>3</span> jurors’ weighted scores
+        — never yours alone.
+      </p>
+    </section>
+    <section class="card card-pad">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Anonymity</p>
+          <h2 class="section-title" data-anonymity-title>You are judging blind</h2>
+        </div>
+      </div>
+      <p class="mt-3 text-sm leading-relaxed text-stone-600" data-anonymity-note>Photographer names, locations and any identifying detail stay hidden on the stage and in the artist statement until the round closes. You are scoring the photograph, not the photographer. If you recognise a picture and feel you cannot judge it fairly, tell the organizer rather than scoring it.</p>
+      <p class="mt-3 text-sm leading-relaxed text-stone-600">
+        Your scores, your private notes and your shortlist stay yours until the round
+        closes. No other juror sees them, and nothing in your shortlist counts towards the
+        result.
+      </p>
+    </section>
+    <section class="card card-pad">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Keyboard</p>
+          <h2 class="section-title">Scoring without the mouse</h2>
+          <p class="section-note max-w-2xl">
+            The review queue is built to be worked through from the keyboard. Shortcuts
+            pause while a dialog is open or the cursor is in the private note, and Enter
+            always belongs to the button or link you have tabbed to.
+          </p>
+        </div>
+      </div>
+      <div class="mt-5 space-y-3">
+        <div class="flex items-start gap-3">
+          <kbd class="chip chip-outline shrink-0">1 – 9, 0</kbd>
+          <p class="text-sm leading-relaxed text-stone-600">
+            Score the criterion you are on; 0 means ten. The cursor then moves to the next
+            criterion still without a number.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <kbd class="chip chip-outline shrink-0">S</kbd>
+          <p class="text-sm leading-relaxed text-stone-600">
+            Add the picture on the stage to your shortlist, or take it off again.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <kbd class="chip chip-outline shrink-0">N or →</kbd>
+          <p class="text-sm leading-relaxed text-stone-600">Next entry in the queue.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <kbd class="chip chip-outline shrink-0">P or ←</kbd>
+          <p class="text-sm leading-relaxed text-stone-600">Previous entry.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <kbd class="chip chip-outline shrink-0">Enter</kbd>
+          <p class="text-sm leading-relaxed text-stone-600">
+            Save the scorecard and open the next entry you have not scored.
+          </p>
+        </div>
+        <div class="flex items-start gap-3">
+          <kbd class="chip chip-outline shrink-0">?</kbd>
+          <p class="text-sm leading-relaxed text-stone-600">Open this page.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,4 +1,4 @@
-  <mat-sidenav-container class="lumen-shell">
+<mat-sidenav-container class="lumen-shell">
     <mat-sidenav
       #rail
       id="lumenRail"
@@ -6,14 +6,14 @@
       [mode]="desktop() ? 'side' : 'over'"
       [opened]="desktop()"
     >
-    <aside class="lumen-sidenav-inner" aria-label="Entrant portal">
+    <aside class="lumen-sidenav-inner" [attr.aria-label]="portal()?.name">
       <div class="lumen-rail-head mb-6 flex items-center justify-between gap-2">
         <a routerLink="/" class="flex items-center gap-3" aria-label="Lumen Awards home">
           <app-logo color="text-citron" />
           <span>
-                <span class="block font-display text-xl leading-none">lumen</span>
-                <span class="kicker-brand mt-1 block text-citron">Entrant portal</span>
-              </span>
+              <span class="block font-display text-xl leading-none">lumen</span>
+              <span class="kicker-brand mt-1 block text-citron">{{ portal()?.name }}</span>
+            </span>
         </a>
         @if (!desktop()) {
           <button type="button" class="btn-icon btn-icon-quiet text-white/70" aria-label="Close menu"
@@ -25,7 +25,7 @@
       <div class="lumen-rail-body">
         <!-- The nav is data: each portal lists its pages in a NavSection[]
              (features/<portal>/<portal>.nav.ts) and Main picks one by URL. -->
-        <app-rail-nav [sections]="nav()" [counts]="{ mine: 2 }" />
+        <app-rail-nav [sections]="nav()" [counts]="{ mine: 2, starred: 6 }" />
 
         <div data-rail-footer class="mt-auto pt-6">
           <div data-season class="mb-4">

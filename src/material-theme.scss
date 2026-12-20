@@ -45,6 +45,92 @@ html {
   ));
 }
 
+// The ui-kit's .btn-sm, for an outlined button: the one smaller step, still a
+// 36px target. Used where a row of secondary actions sits inside a card.
+.lumen-btn-sm {
+  @include mat.button-overrides((
+    outlined-container-height: 36px,
+    outlined-label-text-size: .75rem,
+    outlined-horizontal-padding: 12px,
+  ));
+}
+
+// The scorecard's 1–10 scale (features/judge/review). A mat-button-toggle-group
+// gives it single choice, arrow keys and radio semantics; this lays it out as
+// the ui-kit's five-wide grid of separate keys instead of Material's one joined
+// bar, ink when chosen like every other selection. The selectors repeat
+// Material's own classes because its component styles load after this sheet
+// and its `toggle + toggle` divider rule would otherwise win.
+.score-grid {
+  @include mat.button-toggle-overrides((
+    height: 36px,
+    shape: 10px,
+    background-color: #fff,
+    text-color: var(--ink),
+    state-layer-color: var(--ink),
+    selected-state-background-color: var(--ink),
+    selected-state-text-color: #fff,
+    label-text-size: .8125rem,
+    label-text-weight: 700,
+    divider-color: var(--line),
+  ));
+
+  &.mat-button-toggle-group-appearance-standard {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: .375rem;
+    max-width: 20rem; // thumb-sized keys, not 180px ones on a wide scorecard
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  &.mat-button-toggle-group-appearance-standard .mat-button-toggle-appearance-standard.mat-button-toggle {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  &.mat-button-toggle-group-appearance-standard .mat-button-toggle-appearance-standard.mat-button-toggle-checked {
+    border-color: var(--ink);
+  }
+
+  .mat-button-toggle-appearance-standard .mat-button-toggle-label-content {
+    padding: 0;
+  }
+}
+
+// MatPaginator as the ui-kit's pager strip (features/judge/queue): no
+// surface of its own, the range in the muted secondary colour and DM Sans
+// (Material would use the brand serif), the arrows in ink.
+.lumen-paginator {
+  @include mat.paginator-overrides((
+    container-background-color: transparent,
+    container-text-color: var(--muted),
+    container-text-font: "'DM Sans', system-ui, sans-serif",
+    container-text-size: .75rem,
+    container-text-weight: 600,
+    enabled-icon-color: var(--ink),
+    disabled-icon-color: #C9C5B8,
+  ));
+}
+
+// MatSnackBar as the ui-kit's toast (shared/toast): a rounded, semibold line
+// in one of four tones. Coral only for a failure, as everywhere else.
+.lumen-toast-success, .lumen-toast-info, .lumen-toast-error, .lumen-toast-warn {
+  @include mat.snack-bar-overrides((
+    container-shape: 12px,
+    supporting-text-size: .875rem,
+    supporting-text-weight: 600,
+  ));
+
+  .mat-mdc-snack-bar-label { text-align: center; }
+}
+.lumen-toast-success { @include mat.snack-bar-overrides((container-color: var(--ink), supporting-text-color: #fff)); }
+.lumen-toast-info { @include mat.snack-bar-overrides((container-color: var(--plum), supporting-text-color: #fff)); }
+.lumen-toast-error { @include mat.snack-bar-overrides((container-color: var(--coral-ink), supporting-text-color: #fff)); }
+.lumen-toast-warn { @include mat.snack-bar-overrides((container-color: var(--amber-soft), supporting-text-color: var(--amber-ink))); }
+
 // The portal rail (core/layout/main) is a mat-sidenav dressed as the plum
 // rail: square, rail-width, white text, and the same scrim the ui-kit used.
 .lumen-shell {

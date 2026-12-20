@@ -57,9 +57,10 @@
   background: linear-gradient(to right, var(--ink) 50%, var(--line) 50%);
 }
 
-.stepper-num { margin-top: 0.75rem; }
+/* No "Step n" line: the track already shows the order, so the name sits
+   directly under the dot. */
 .stepper-title {
-  margin-top: 0.125rem;
+  margin-top: 0.625rem;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 1.25;
@@ -71,6 +72,5 @@
 
 /* On an entry card the stepper shares the width with three columns of text,
    so everything steps down a size. */
-.stepper-sm .stepper-num { margin-top: 0.5rem; }
-.stepper-sm .stepper-title { font-size: 0.75rem; }
+.stepper-sm .stepper-title { margin-top: 0.5rem; font-size: 0.75rem; }
 .stepper-sm .stepper-status { font-size: 0.625rem; }
