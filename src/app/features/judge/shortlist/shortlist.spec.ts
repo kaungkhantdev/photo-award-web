@@ -20,7 +20,7 @@ describe('Shortlist', () => {
   it('shows the six starred entries, each opening its entry in the shortlisted pile', () => {
     expect(tiles().length).toBe(6);
     expect(tiles()[0].querySelector('a')!.getAttribute('href'))
-      .toBe('/console/judge/queue/entry_2026_8?filter=shortlisted');
+      .toBe('/organize/judge/queue/entry_2026_8?filter=shortlisted');
     expect(el().textContent).toContain('6 entries');
   });
 

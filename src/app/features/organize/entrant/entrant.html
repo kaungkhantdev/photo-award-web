@@ -1,0 +1,241 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div class="card card-pad">
+        <p class="kicker">Photographers</p>
+        <p class="mt-2 font-display text-3xl leading-none tabular-nums" data-stat-registered>48</p>
+        <p class="mt-1.5 text-xs text-stone-500">with an account, across every season</p>
+      </div>
+      <div class="card card-pad">
+        <p class="kicker" data-stat-entered-label>Entered</p>
+        <p class="mt-2 font-display text-3xl leading-none tabular-nums" data-stat-entered>48</p>
+        <p class="mt-1.5 text-xs text-stone-500" data-stat-entered-note>of 48 photographers, in 2026 International Photo Awards</p>
+      </div>
+      <div class="card card-pad">
+        <p class="kicker">Fees paid</p>
+        <p class="mt-2 font-display text-3xl leading-none tabular-nums" data-stat-fees>$2,735</p>
+        <p class="mt-1.5 text-xs text-stone-500" data-stat-fees-note>in 2026 International Photo Awards · recorded by the mock checkout; no money moved</p>
+      </div>
+    </div>
+    <section class="space-y-4" aria-labelledby="entrantsHeading">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Community</p>
+          <h2 class="section-title scroll-under-bar" id="entrantsHeading">Entrants</h2>
+          <p class="section-note max-w-2xl" data-entrant-note>The photographers who entered 2026 International Photo Awards, with what they sent to it. Open one to see their entries and every edition they have taken part in.</p>
+        </div>
+        <div class="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:items-center">
+          <label class="block w-full sm:w-56">
+            <span class="sr-only">Season</span>
+            <!-- The options are the seasons, so the script writes them; the
+                 control itself stays put across repaints. -->
+            <select data-season-filter class="field"><option value="all">All seasons</option><option value="season_2026">2026 International Photo Awards (active)</option><option value="season_2025">2025 International Photo Awards</option></select>
+          </label>
+          <label class="relative block w-full sm:w-64">
+            <span class="sr-only">Search entrants</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 fill-none stroke-stone-500 stroke-2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <input data-search type="search" class="field pl-9" placeholder="Name, email or city">
+          </label>
+        </div>
+      </div>
+      <div class="card overflow-hidden">
+        <div data-entrants-empty></div>
+        <div class="table-wrap" data-entrants-table>
+          <table class="lumen-table min-w-[820px]">
+            <thead>
+            <tr>
+              <th scope="col">Photographer</th>
+              <th scope="col">Location</th>
+              <th scope="col">Entries</th>
+              <th scope="col">Drafts</th>
+              <th scope="col">Fees paid</th>
+              <th scope="col">Best score</th>
+              <th scope="col">Latest entry</th>
+            </tr>
+            </thead>
+            <tbody data-entrant-rows>
+            <tr data-entrant="entrant_1" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_1" data-person-link="entrant_1" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Nora Al-Sayed" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Nora Al-Sayed</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Cairo, Egypt</td>
+              <td class="font-semibold tabular-nums">2</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$50</td>
+              <td class="font-semibold tabular-nums">6.7</td>
+              <td class="text-stone-500">19 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_2" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_2" data-person-link="entrant_2" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Patrice Duru" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Patrice Duru</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Lagos, Nigeria</td>
+              <td class="font-semibold tabular-nums">3</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$70</td>
+              <td class="font-semibold tabular-nums">8.7</td>
+              <td class="text-stone-500">24 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_3" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_3" data-person-link="entrant_3" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Toma Mbele" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Toma Mbele</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Kinshasa, DRC</td>
+              <td class="font-semibold tabular-nums">3</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$65</td>
+              <td class="font-semibold tabular-nums">8.8</td>
+              <td class="text-stone-500">29 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_4" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_4" data-person-link="entrant_4" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Kenji Watanabe" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Kenji Watanabe</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Osaka, Japan</td>
+              <td class="font-semibold tabular-nums">1</td>
+              <td class="tabular-nums text-stone-500">1</td>
+              <td class="tabular-nums">$20</td>
+              <td class="font-semibold tabular-nums">3.6</td>
+              <td class="text-stone-500">10 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_5" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_5" data-person-link="entrant_5" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Malia Chen" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Malia Chen</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Vancouver, Canada</td>
+              <td class="font-semibold tabular-nums">3</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$75</td>
+              <td class="font-semibold tabular-nums">8.3</td>
+              <td class="text-stone-500">15 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_6" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_6" data-person-link="entrant_6" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Atlas Moreau" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Atlas Moreau</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Marseille, France</td>
+              <td class="font-semibold tabular-nums">2</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$50</td>
+              <td class="font-semibold tabular-nums">8.5</td>
+              <td class="text-stone-500">20 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_7" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_7" data-person-link="entrant_7" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Hlengiwe Ndlovu" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Hlengiwe Ndlovu</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Durban, South Africa</td>
+              <td class="font-semibold tabular-nums">3</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$75</td>
+              <td class="font-semibold tabular-nums">8.0</td>
+              <td class="text-stone-500">25 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_8" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_8" data-person-link="entrant_8" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1463453091185-61582044d556?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Ines Vidal" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Ines Vidal</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Porto, Portugal</td>
+              <td class="font-semibold tabular-nums">3</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$70</td>
+              <td class="font-semibold tabular-nums">7.0</td>
+              <td class="text-stone-500">30 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_9" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_9" data-person-link="entrant_9" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Dev Raman" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Dev Raman</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Chennai, India</td>
+              <td class="font-semibold tabular-nums">2</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$40</td>
+              <td class="font-semibold tabular-nums">5.0</td>
+              <td class="text-stone-500">4 Sep 2026</td>
+            </tr>
+            <tr data-entrant="entrant_10" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_10" data-person-link="entrant_10" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Kira Lindqvist" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Kira Lindqvist</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Gothenburg, Sweden</td>
+              <td class="font-semibold tabular-nums">2</td>
+              <td class="tabular-nums text-stone-500">1</td>
+              <td class="tabular-nums">$50</td>
+              <td class="font-semibold tabular-nums">7.2</td>
+              <td class="text-stone-500">16 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_11" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_11" data-person-link="entrant_11" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Sam Okonkwo" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Sam Okonkwo</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Manchester, UK</td>
+              <td class="font-semibold tabular-nums">2</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$55</td>
+              <td class="font-semibold tabular-nums">7.0</td>
+              <td class="text-stone-500">21 Aug 2026</td>
+            </tr>
+            <tr data-entrant="entrant_12" class="is-clickable">
+              <td>
+                <a href="photographer.html?person=entrant_12" data-person-link="entrant_12" class="flex min-w-0 items-center gap-3">
+                  <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Rosa Iturbe" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                  <span class="truncate font-semibold">Rosa Iturbe</span>
+                </a>
+              </td>
+              <td class="text-stone-500">Oaxaca, Mexico</td>
+              <td class="font-semibold tabular-nums">3</td>
+              <td class="tabular-nums text-stone-500">0</td>
+              <td class="tabular-nums">$80</td>
+              <td class="font-semibold tabular-nums">7.9</td>
+              <td class="text-stone-500">26 Aug 2026</td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <!-- The strip stays drawn whenever there are rows; the pager inside it
+             appears only when there is more than one page. -->
+        <div data-entrants-footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
+          <p data-range class="text-xs tabular-nums text-stone-500">Showing 1–12 of 48 photographers</p>
+          <div data-pager class="flex items-center gap-2">
+            <button type="button" data-page="prev" class="btn btn-secondary btn-sm" disabled>Previous</button>
+            <p data-page-label class="px-1 text-xs font-semibold tabular-nums">Page 1 of 4</p>
+            <button type="button" data-page="next" class="btn btn-secondary btn-sm">Next</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

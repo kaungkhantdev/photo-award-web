@@ -32,6 +32,11 @@ export const routes: Routes = [
         path: 'judge',
         loadChildren: () =>
           import('./features/judge/judge.routes').then(m => m.judgeRoutes),
+      },
+      {
+        path: 'organize',
+        loadChildren: () =>
+          import('./features/organize/organize.routes').then((m) => m.organizeRoutes),
       }
     ],
   },

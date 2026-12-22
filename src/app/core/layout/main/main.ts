@@ -9,12 +9,14 @@ import { MatButton } from '@angular/material/button';
 import { NavSection, RailNav } from '../../../shared/rail-nav/rail-nav';
 import { ENTRANT_NAV } from '../../../features/entrant/entrant.nav';
 import { JUDGE_NAV } from '../../../features/judge/judge.nav';
+import { ORGANIZE_NAV } from '../../../features/organize/organize.nav';
 
 const DOCKED = '(min-width: 1024px)'; // Tailwind's lg
 
 const PORTALS: Record<string, { name: string; nav: readonly NavSection[] }> = {
   entrant: { name: 'Entrant portal', nav: ENTRANT_NAV },
   judge: { name: 'Judge workspace', nav: JUDGE_NAV },
+  organize: { name: 'Management organize', nav: ORGANIZE_NAV}
 };
 
 @Component({
@@ -43,7 +45,7 @@ export class Main {
     { initialValue: this.router.url },
   );
 
-  // "/console/entrant/entries?x=1" → ["", "console", "entrant", "entries"]
+  // "/organize/entrant/entries?x=1" → ["", "organize", "entrant", "entries"]
   private readonly segments = computed(() => this.url().split(/[?#]/)[0].split('/'));
 
   protected readonly currentUri = computed(() => this.segments()[2] ?? ''); // "entrant"

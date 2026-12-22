@@ -37,7 +37,7 @@ export class Queue {
   /** The entry the juror has just come back from, so its tile is marked. */
   protected readonly from = toSignal(this.query.pipe(map((p) => p.get('from'))), { initialValue: null });
 
-  /* Twelve to a page, as the ui-kit's queue and its console tables. */
+  /* Twelve to a page, as the ui-kit's queue and its organize tables. */
   protected readonly pageSize = 12;
 
   /** ?page=, counted from 1 like the ui-kit's, so the two apps share links. */

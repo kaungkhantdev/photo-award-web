@@ -14,7 +14,7 @@ import { DomSanitizer } from '@angular/platform-browser';
  *  3. Add <name> to this list, so a misspelt name is a compile error rather
  *     than a blank square.
  */
-export type IconName = 'home' | 'image' | 'info' | 'layers' | 'star';
+export type IconName = 'home' | 'image' | 'info' | 'layers' | 'star' | 'activity' | 'camera' | 'setting' | 'submission' | 'user' | 'wallet' | 'trophy';
 
 /**
  * Teaches Angular Material where icons live: the name "home" is the file

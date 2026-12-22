@@ -1,0 +1,515 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <div class="section-head">
+      <div class="min-w-0">
+        <!-- The season's running totals used to be the top bar's kicker. The bar
+             carries the page's own name now, so they sit here — one eyebrow, not
+             the word "Entry desk" printed twice down the same column. -->
+        <p class="kicker" data-desk-counts>113 live · 7 drafts · 4 flagged</p>
+        <h2 class="section-title">Everything that has come in</h2>
+        <p class="section-note max-w-2xl">Filter the intake, check a few boxes and move them together. Select a row to read the statement and the panel’s scores.</p>
+      </div>
+    </div>
+    <div class="card card-pad">
+      <div class="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <label class="relative min-w-0 flex-1">
+          <span class="sr-only">Search submissions</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 fill-none stroke-stone-500 stroke-2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input data-search type="search" class="field pl-9" placeholder="Search title, code, photographer…">
+        </label>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="w-full sm:w-52">
+            <span class="sr-only">Filter by category</span>
+            <!-- The season's own categories are appended to this list once, by the page script. -->
+            <select data-category class="field">
+              <option value>All categories</option>
+              <option value="cat_2026_nature">Nature &amp; Landscape</option><option value="cat_2026_street">Street &amp; Portrait</option><option value="cat_2026_architecture">Architecture</option><option value="cat_2026_wildlife">Wildlife</option><option value="cat_2026_photojournalism">Photojournalism</option><option value="cat_2026_experimental">Experimental</option></select>
+          </label>
+          <label class="w-full sm:w-44">
+            <span class="sr-only">Sort entries</span>
+            <select data-sort class="field">
+              <option value="recent">Most recent</option>
+              <option value="score">Highest score</option>
+              <option value="title">Title</option>
+              <option value="category">Category</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <!-- Every status the store can hold, in the order the desk works through
+           them. One left out is a status the organizer can see in the table but
+           cannot isolate, and its rows go missing from the chip counts —
+           withdrawn entries arrive both from the seed and from an entrant
+           withdrawing their own work. -->
+      <div class="mt-4 flex flex-wrap gap-1.5">
+        <button type="button" data-status aria-pressed="true" class="chip-toggle active">All<span data-chip-count class="text-2xs tabular-nums text-white/70">120</span></button>
+        <button type="button" data-status="submitted" aria-pressed="false" class="chip-toggle">Submitted<span data-chip-count class="text-2xs tabular-nums text-stone-500">13</span></button>
+        <button type="button" data-status="in_review" aria-pressed="false" class="chip-toggle">In review<span data-chip-count class="text-2xs tabular-nums text-stone-500">93</span></button>
+        <button type="button" data-status="accepted" aria-pressed="false" class="chip-toggle">Accepted<span data-chip-count class="text-2xs tabular-nums text-stone-500">0</span></button>
+        <button type="button" data-status="flagged" aria-pressed="false" class="chip-toggle">Flagged<span data-chip-count class="text-2xs tabular-nums text-stone-500">4</span></button>
+        <button type="button" data-status="draft" aria-pressed="false" class="chip-toggle">Draft<span data-chip-count class="text-2xs tabular-nums text-stone-500">7</span></button>
+        <button type="button" data-status="rejected" aria-pressed="false" class="chip-toggle">Not selected<span data-chip-count class="text-2xs tabular-nums text-stone-500">0</span></button>
+        <button type="button" data-status="withdrawn" aria-pressed="false" class="chip-toggle">Withdrawn<span data-chip-count class="text-2xs tabular-nums text-stone-500">3</span></button>
+      </div>
+      <!-- The count line is the only confirmation a screen reader gets that a
+           filter did anything. It is literal markup now, so it outlives every
+           repaint and can be the live region itself — the page script makes it
+           live after the first fill, because the first paint is not a change the
+           organizer made. -->
+      <p data-showing class="mt-4 text-xs text-stone-500" aria-live="polite">Showing <span class="font-bold tabular-nums text-ink">120</span> of 120 entries</p>
+    </div>
+    <!-- Once a selection exists the actions have to stay reachable while the
+         list scrolls, so the bar pins under the top bar — but only from lg up,
+         where it is a single 60px row. On a phone it wraps to three rows and
+         pinning it would eat a quarter of the screen, so there it scrolls with
+         the list. -->
+    <div data-sub-archive></div>
+    <div data-bulk-bar class="appear sticky-under-bar static lg:sticky flex flex-wrap items-center gap-2 rounded-2xl bg-ink px-4 py-3 text-white shadow-panel hidden"></div>
+    <div class="card overflow-hidden">
+      <div data-empty></div>
+      <div data-table-wrap class="table-wrap">
+        <table class="lumen-table min-w-[880px]">
+          <thead>
+          <tr>
+            <th scope="col" class="w-10" data-col="select">
+              <label class="check-cell">
+                <input type="checkbox" data-select-all class="h-4 w-4 rounded border-line accent-ink" aria-label="Select every entry on this page">
+              </label>
+            </th>
+            <th scope="col">Entry</th>
+            <th scope="col">Photographer</th>
+            <th scope="col">Category</th>
+            <th scope="col">Submitted</th>
+            <th scope="col">Scores</th>
+            <th scope="col">Average</th>
+            <th scope="col">Status</th>
+            <th scope="col" class="w-12" data-col="actions">
+              <span class="sr-only">Actions</span>
+            </th>
+          </tr>
+          </thead>
+          <tbody data-rows>
+          <tr data-row="entry_2026_43" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_43" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select NA-0322 — A Winter Signal">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Winter Signal" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_43" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">A Winter Signal</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">NA-0322</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Freya Berg" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Freya Berg</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Nature &amp; Landscape</td>
+            <td class="whitespace-nowrap text-stone-600">6 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">0 / 3</td>
+            <td class="font-bold tabular-nums text-stone-500">—</td>
+            <td><span class="chip bg-plum-soft text-plum">Submitted</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_43" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for NA-0322">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_86" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_86" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select ST-0365 — Borrowed Ledger">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Borrowed Ledger" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_86" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Borrowed Ledger</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">ST-0365</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Yusuf Mbele" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Yusuf Mbele</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Street &amp; Portrait</td>
+            <td class="whitespace-nowrap text-stone-600">6 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">3 / 3</td>
+            <td class="font-bold tabular-nums">6.0</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_86" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for ST-0365">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_42" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_42" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select EX-0321 — Quiet Threshold">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Quiet Threshold" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_42" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Quiet Threshold</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">EX-0321</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Anya Petrova" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Anya Petrova</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Experimental</td>
+            <td class="whitespace-nowrap text-stone-600">5 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">0 / 3</td>
+            <td class="font-bold tabular-nums text-stone-500">—</td>
+            <td><span class="chip bg-plum-soft text-plum">Submitted</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_42" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for EX-0321">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_85" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_85" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select NA-0364 — A Second Orchard">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Second Orchard" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_85" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">A Second Orchard</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">NA-0364</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Nora Rivas" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Nora Rivas</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Nature &amp; Landscape</td>
+            <td class="whitespace-nowrap text-stone-600">5 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">0 / 3</td>
+            <td class="font-bold tabular-nums text-stone-500">—</td>
+            <td><span class="chip bg-plum-soft text-plum">Submitted</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_85" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for NA-0364">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_41" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_41" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select PH-0320 — Bridge, Monsoon">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Bridge, Monsoon" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_41" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Bridge, Monsoon</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">PH-0320</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Dev Raman" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Dev Raman</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Photojournalism</td>
+            <td class="whitespace-nowrap text-stone-600">4 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">0 / 3</td>
+            <td class="font-bold tabular-nums text-stone-500">—</td>
+            <td><span class="chip bg-plum-soft text-plum">Submitted</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_41" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for PH-0320">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_84" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_84" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select EX-0363 — Iron Harbour">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Iron Harbour" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_84" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Iron Harbour</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">EX-0363</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Priya Duru" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Priya Duru</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Experimental</td>
+            <td class="whitespace-nowrap text-stone-600">4 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">0 / 3</td>
+            <td class="font-bold tabular-nums text-stone-500">—</td>
+            <td><span class="chip bg-plum-soft text-plum">Submitted</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_84" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for EX-0363">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_83" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_83" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select PH-0362 — Cold Current">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Cold Current" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_83" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Cold Current</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">PH-0362</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Bruno Ndlovu" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Bruno Ndlovu</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Photojournalism</td>
+            <td class="whitespace-nowrap text-stone-600">3 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">0 / 3</td>
+            <td class="font-bold tabular-nums text-stone-500">—</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_83" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for PH-0362">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_39" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_39" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select AR-0318 — The Marketplace at Midwinter">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Marketplace at Midwinter" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_39" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">The Marketplace at Midwinter</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">AR-0318</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Sam Halvorsen" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Sam Halvorsen</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Architecture</td>
+            <td class="whitespace-nowrap text-stone-600">2 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">1 / 3</td>
+            <td class="font-bold tabular-nums">7.4</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_39" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for AR-0318">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_82" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_82" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select WI-0361 — Kitchen, Noon">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1474511320723-9a56873867b5?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Kitchen, Noon" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_82" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Kitchen, Noon</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">WI-0361</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Mei Iturbe" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Mei Iturbe</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Wildlife</td>
+            <td class="whitespace-nowrap text-stone-600">2 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">1 / 3</td>
+            <td class="font-bold tabular-nums">4.5</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_82" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for WI-0361">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_38" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_38" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select ST-0317 — Current, Dusk">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Current, Dusk" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_38" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">Current, Dusk</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">ST-0317</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Atlas Nasser" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Atlas Nasser</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Street &amp; Portrait</td>
+            <td class="whitespace-nowrap text-stone-600">1 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">1 / 3</td>
+            <td class="font-bold tabular-nums">8.4</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_38" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for ST-0317">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_81" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_81" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select AR-0360 — The Quarry at Dusk">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Quarry at Dusk" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_81" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">The Quarry at Dusk</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">AR-0360</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Sam Bello" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Sam Bello</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Architecture</td>
+            <td class="whitespace-nowrap text-stone-600">1 Sep 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">1 / 3</td>
+            <td class="font-bold tabular-nums">8.9</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_81" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for AR-0360">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          <tr data-row="entry_2026_37" class="is-clickable">
+            <td class="align-middle">
+              <label class="check-cell">
+                <input type="checkbox" data-select="entry_2026_37" class="h-4 w-4 rounded border-line accent-ink" aria-label="Select NA-0316 — The Balcony at Closing Time">
+              </label>
+            </td>
+            <td>
+              <div class="flex items-center gap-3">
+                          <span class="block h-10 w-10 shrink-0 overflow-hidden rounded-lg bg-fog">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Balcony at Closing Time" loading="lazy" class="h-10 w-10 object-cover">
+                          </span>
+                <span class="min-w-0 max-w-xs">
+                            <button type="button" data-open="entry_2026_37" class="-my-2.5 block w-full truncate py-2.5 text-left font-bold leading-tight hover:text-plum">The Balcony at Closing Time</button>
+                            <span class="mt-0.5 block text-xs text-stone-500">NA-0316</span>
+                          </span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Amara Tanaka" loading="lazy" class="h-7 w-7 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Amara Tanaka</span>
+                        </span>
+            </td>
+            <td class="text-stone-600">Nature &amp; Landscape</td>
+            <td class="whitespace-nowrap text-stone-600">31 Aug 2026</td>
+            <td class="whitespace-nowrap tabular-nums text-stone-600">1 / 3</td>
+            <td class="font-bold tabular-nums">7.6</td>
+            <td><span class="chip bg-amber-soft text-amber-ink">In review</span></td>
+            <td class="text-right">
+              <button type="button" data-menu-btn="entry_2026_37" aria-haspopup="menu" class="btn-icon btn-icon-quiet" aria-label="Actions for NA-0316">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 fill-current"><circle cx="5" cy="12" r="1.7"></circle><circle cx="12" cy="12" r="1.7"></circle><circle cx="19" cy="12" r="1.7"></circle></svg>
+              </button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- One footer for both cases, so a thirteenth entry does not move the
+           strip or change its colour — it only adds the pager to the right. -->
+      <div data-footer class="flex flex-wrap items-center justify-between gap-3 border-t border-line px-4 py-3 sm:px-5">
+        <p data-range class="text-xs tabular-nums text-stone-500">Entries 1–12 of 120</p>
+        <div data-pager class="flex items-center gap-2">
+          <button type="button" data-page="prev" class="btn btn-secondary btn-sm" disabled>Previous</button>
+          <p data-page-label class="px-1 text-xs font-semibold tabular-nums">Page 1 of 10</p>
+          <button type="button" data-page="next" class="btn btn-secondary btn-sm">Next</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

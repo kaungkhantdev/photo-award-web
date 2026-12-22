@@ -11,9 +11,9 @@ describe('Review', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: 'console/judge/queue/:id', component: Review }])],
+      providers: [provideRouter([{ path: 'organize/judge/queue/:id', component: Review }])],
     });
-    harness = await RouterTestingHarness.create('/console/judge/queue/entry_2026_43?filter=todo');
+    harness = await RouterTestingHarness.create('/organize/judge/queue/entry_2026_43?filter=todo');
   });
 
   it('shows the entry with its statement on the page', () => {
@@ -24,7 +24,7 @@ describe('Review', () => {
   it('says where the entry sits in its pile', () => {
     expect(el().querySelector('nav[aria-label="Entry navigation"]')?.textContent).toMatch(/To review\s*·\s*1 of 11/);
     expect((button('← Previous') as HTMLButtonElement).disabled).toBe(true);
-    expect(button('Next →').getAttribute('href')).toBe('/console/judge/queue/entry_2026_85?filter=todo');
+    expect(button('Next →').getAttribute('href')).toBe('/organize/judge/queue/entry_2026_85?filter=todo');
   });
 
   it('keeps Save disabled until every criterion has a mark, then moves on', async () => {
@@ -40,6 +40,6 @@ describe('Review', () => {
 
     save().click();
     await harness.fixture.whenStable();
-    expect(TestBed.inject(Router).url).toBe('/console/judge/queue/entry_2026_85?filter=todo');
+    expect(TestBed.inject(Router).url).toBe('/organize/judge/queue/entry_2026_85?filter=todo');
   });
 });

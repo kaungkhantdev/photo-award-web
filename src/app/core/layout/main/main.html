@@ -16,7 +16,7 @@
             </span>
         </a>
         @if (!desktop()) {
-          <button type="button" class="btn-icon btn-icon-quiet text-white/70" aria-label="Close menu"
+          <button type="button" class="btn-icon btn-icon-quiet text-white/70 hover:text-black" aria-label="Close menu"
                   (click)="rail.close()">
             <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
           </button>
@@ -25,6 +25,7 @@
       <div class="lumen-rail-body">
         <!-- The nav is data: each portal lists its pages in a NavSection[]
              (features/<portal>/<portal>.nav.ts) and Main picks one by URL. -->
+        {{ console.log(nav(), portal()) }}
         <app-rail-nav [sections]="nav()" [counts]="{ mine: 2, starred: 6 }" />
 
         <div data-rail-footer class="mt-auto pt-6">

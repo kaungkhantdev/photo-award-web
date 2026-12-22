@@ -11,15 +11,15 @@ describe('Queue', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideRouter([{ path: 'console/judge/queue', component: Queue }])],
+      providers: [provideRouter([{ path: 'organize/judge/queue', component: Queue }])],
     });
-    harness = await RouterTestingHarness.create('/console/judge/queue');
+    harness = await RouterTestingHarness.create('/organize/judge/queue');
   });
 
   it('opens on the review pile, each tile linking to its own entry page', () => {
     expect(activePill()?.textContent).toContain('To review');
     expect(tiles().length).toBe(11);
-    expect(tiles()[0].getAttribute('href')).toBe('/console/judge/queue/entry_2026_43?filter=todo');
+    expect(tiles()[0].getAttribute('href')).toBe('/organize/judge/queue/entry_2026_43?filter=todo');
   });
 
   it('shows the first page of each pile: scored best first, the shortlist all starred', async () => {

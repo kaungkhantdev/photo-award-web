@@ -1,0 +1,375 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <!-- A season that is still running is a workspace; one that has closed is a
+       record. Same page, two states, chosen by season.status — the pattern
+       results.html already uses for pending vs published. -->
+  <div class="space-y-6" data-state="live">
+    <section class="hero" data-hero>
+      <div class="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
+        <div class="min-w-0 max-w-2xl">
+          <span class="chip bg-citron text-ink">
+            <span class="h-1.5 w-1.5 rounded-full bg-ink"></span>Submissions are closed
+          </span>
+          <h2 class="mt-4 font-display text-3xl leading-tight sm:text-4xl">Celebrating the <i class="text-citron">extraordinary</i> in the everyday.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-white/70">
+            6 categories are open for entry, judged blind by 7 jurors. Results are announced 23 Oct 2026.
+          </p>
+        </div>
+        <div class="flex shrink-0 items-center gap-4">
+          <div class="grid shrink-0 place-items-center rounded-full p-1" style="width:64px;height:64px;background:conic-gradient(#D6F268 71%, #58515e 0)">
+            <span class="grid h-full w-full place-items-center rounded-full bg-plum text-white text-sm font-bold tabular-nums">71%</span>
+          </div>
+          <p class="text-xs leading-relaxed text-white/70">
+            <b class="block text-sm text-white">113 of 160</b>
+            entries toward the season goal
+          </p>
+        </div>
+      </div>
+    </section>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4" data-stats>
+      <article class="card card-pad">
+        <div class="flex items-start justify-between gap-2">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-plum-soft text-plum">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current stroke-[1.8]"><path d="M4 5.5h16v13H4z"></path><path d="m4 15 4.6-4.6L13 14.8l3-3 4 4"></path><circle cx="9.2" cy="9.2" r="1.3"></circle></svg>
+                  </span>
+          <span class="chip chip-neutral">7 drafts</span>
+        </div>
+        <p class="mt-4 font-display text-3xl leading-none tabular-nums">113</p>
+        <p class="mt-1.5 text-xs text-stone-500">Total entries received</p>
+      </article>
+      <article class="card card-pad">
+        <div class="flex items-start justify-between gap-2">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-amber-soft text-amber-ink">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current stroke-[1.8]"><circle cx="12" cy="12" r="8"></circle><path d="M12 7.6v5l3 1.8"></path></svg>
+                  </span>
+          <span class="chip chip-neutral">4 flagged</span>
+        </div>
+        <p class="mt-4 font-display text-3xl leading-none tabular-nums">53</p>
+        <p class="mt-1.5 text-xs text-stone-500">Awaiting review</p>
+      </article>
+      <article class="card card-pad">
+        <div class="flex items-start justify-between gap-2">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-citron-soft text-citron-ink">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current stroke-[1.8]"><path d="m12 4 2.3 4.8 5.2.7-3.8 3.7.9 5.2L12 15.9 7.4 18.4l.9-5.2L4.5 9.5l5.2-.7L12 4Z"></path></svg>
+                  </span>
+          <span class="chip chip-neutral">7 judges</span>
+        </div>
+        <p class="mt-4 font-display text-3xl leading-none tabular-nums">6.9 / 10</p>
+        <p class="mt-1.5 text-xs text-stone-500">Average score so far</p>
+      </article>
+      <article class="card card-pad">
+        <div class="flex items-start justify-between gap-2">
+                  <span class="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-teal-soft text-teal-ink">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" class="h-5 w-5 fill-none stroke-current stroke-[1.8]"><circle cx="12" cy="12" r="8"></circle><path d="m8.4 12.2 2.5 2.4 4.7-4.9"></path></svg>
+                  </span>
+          <span class="chip chip-neutral">$2,735 in fees</span>
+        </div>
+        <p class="mt-4 font-display text-3xl leading-none tabular-nums">50%</p>
+        <p class="mt-1.5 text-xs text-stone-500">Judging complete</p>
+      </article>
+    </div>
+    <div class="grid items-start gap-6 xl:grid-cols-3">
+      <section class="card card-pad min-w-0 xl:col-span-2">
+        <div class="section-head">
+          <div class="min-w-0">
+            <p class="kicker">Just in</p>
+            <h2 class="section-title">Recent arrivals</h2>
+          </div>
+          <a href="submissions.html" class="btn btn-secondary btn-sm">View all →</a>
+        </div>
+        <div class="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3" data-arrivals>
+          <button type="button" data-ov-entry="entry_2026_43" class="photo-card block w-full min-w-0 text-left" aria-label="Open A Winter Signal">
+                    <span class="relative block overflow-hidden rounded-2xl bg-fog">
+                      <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Winter Signal" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+                    </span>
+            <span class="mt-2 block truncate text-sm font-bold">A Winter Signal</span>
+            <span class="mt-0.5 block truncate text-xs text-stone-500">Freya Berg · Nature &amp; Landscape</span>
+          </button>
+          <button type="button" data-ov-entry="entry_2026_86" class="photo-card block w-full min-w-0 text-left" aria-label="Open Borrowed Ledger">
+                    <span class="relative block overflow-hidden rounded-2xl bg-fog">
+                      <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Borrowed Ledger" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+                    </span>
+            <span class="mt-2 block truncate text-sm font-bold">Borrowed Ledger</span>
+            <span class="mt-0.5 block truncate text-xs text-stone-500">Yusuf Mbele · Street &amp; Portrait</span>
+          </button>
+          <button type="button" data-ov-entry="entry_2026_42" class="photo-card block w-full min-w-0 text-left" aria-label="Open Quiet Threshold">
+                    <span class="relative block overflow-hidden rounded-2xl bg-fog">
+                      <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Quiet Threshold" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+                    </span>
+            <span class="mt-2 block truncate text-sm font-bold">Quiet Threshold</span>
+            <span class="mt-0.5 block truncate text-xs text-stone-500">Anya Petrova · Experimental</span>
+          </button>
+          <button type="button" data-ov-entry="entry_2026_85" class="photo-card block w-full min-w-0 text-left" aria-label="Open A Second Orchard">
+                    <span class="relative block overflow-hidden rounded-2xl bg-fog">
+                      <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Second Orchard" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+                    </span>
+            <span class="mt-2 block truncate text-sm font-bold">A Second Orchard</span>
+            <span class="mt-0.5 block truncate text-xs text-stone-500">Nora Rivas · Nature &amp; Landscape</span>
+          </button>
+          <button type="button" data-ov-entry="entry_2026_41" class="photo-card block w-full min-w-0 text-left" aria-label="Open Bridge, Monsoon">
+                    <span class="relative block overflow-hidden rounded-2xl bg-fog">
+                      <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Bridge, Monsoon" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+                    </span>
+            <span class="mt-2 block truncate text-sm font-bold">Bridge, Monsoon</span>
+            <span class="mt-0.5 block truncate text-xs text-stone-500">Dev Raman · Photojournalism</span>
+          </button>
+          <button type="button" data-ov-entry="entry_2026_84" class="photo-card block w-full min-w-0 text-left" aria-label="Open Iron Harbour">
+                    <span class="relative block overflow-hidden rounded-2xl bg-fog">
+                      <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Iron Harbour" loading="lazy" class="photo-image aspect-[4/3] w-full object-cover">
+                    </span>
+            <span class="mt-2 block truncate text-sm font-bold">Iron Harbour</span>
+            <span class="mt-0.5 block truncate text-xs text-stone-500">Priya Duru · Experimental</span>
+          </button>
+        </div>
+      </section>
+      <section class="card min-w-0">
+        <div class="card-pad">
+          <div class="section-head">
+            <div class="min-w-0">
+              <p class="kicker">Needs you</p>
+              <h2 class="section-title">Your action list</h2>
+            </div>
+            <span class="chip chip-neutral tabular-nums" data-action-count>2 open</span>
+          </div>
+          <div class="mt-5 space-y-2" data-actions-list>
+            <a href="judges.html" class="queue-card">
+                      <span class="flex items-center gap-3">
+                        <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-2xs font-bold tabular-nums bg-plum-soft text-plum">1</span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-sm font-bold leading-snug">Chase 1 unconfirmed judge</span>
+                          <span class="mt-0.5 block truncate text-xs text-stone-500">Elin Berg has been invited but not confirmed.</span>
+                        </span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 shrink-0 fill-none stroke-stone-500 stroke-2"><path d="m9.5 6 6 6-6 6"></path></svg>
+                      </span>
+            </a>
+            <a href="submissions.html" class="queue-card">
+                      <span class="flex items-center gap-3">
+                        <span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-2xs font-bold tabular-nums bg-coral-soft text-coral-ink">2</span>
+                        <span class="min-w-0 flex-1">
+                          <span class="block text-sm font-bold leading-snug">Clear 4 flagged entries</span>
+                          <span class="mt-0.5 block truncate text-xs text-stone-500">NA-0358: Possible composite — RAW file requested</span>
+                        </span>
+                        <svg viewBox="0 0 24 24" aria-hidden="true" class="h-4 w-4 shrink-0 fill-none stroke-stone-500 stroke-2"><path d="m9.5 6 6 6-6 6"></path></svg>
+                      </span>
+            </a>
+          </div>
+        </div>
+        <div class="card-pad border-t border-line">
+          <p class="text-xs leading-relaxed text-stone-500">
+            This list is rebuilt from the live season — panels, flags and invitations
+            disappear from it the moment they are settled.
+          </p>
+        </div>
+      </section>
+    </div>
+    <section class="card overflow-hidden">
+      <div class="card-pad">
+        <div class="section-head">
+          <div class="min-w-0">
+            <p class="kicker">Round one</p>
+            <h2 class="section-title">Judging progress</h2>
+          </div>
+          <div class="flex items-center gap-2" data-progress-filters>
+            <button type="button" data-ov-filter="all" class="chip-toggle active" aria-pressed="true">All categories</button>
+            <button type="button" data-ov-filter="attention" class="chip-toggle" aria-pressed="false">Needs attention</button>
+          </div>
+        </div>
+      </div>
+      <div data-progress-empty></div>
+      <div class="table-wrap">
+        <table class="lumen-table min-w-[680px]">
+          <thead>
+          <tr>
+            <th scope="col">Category</th>
+            <th scope="col">Entries</th>
+            <th scope="col">Scored panels</th>
+            <th scope="col">Lead judge</th>
+            <th scope="col" class="text-right">Status</th>
+          </tr>
+          </thead>
+          <tbody data-progress-rows>
+          <tr class="is-clickable" data-ov-open="judging.html">
+            <td>
+              <a href="judging.html" class="block min-w-0 text-left">
+                <span class="block font-bold">Nature &amp; Landscape</span>
+                <span class="mt-0.5 block text-xs text-stone-500">Sponsored by Wander</span>
+              </a>
+            </td>
+            <td class="tabular-nums text-stone-600">17 entries</td>
+            <td class="w-40">
+              <div class="flex items-center gap-3">
+                <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                  <div class="h-full rounded-full" style="width:53%;background:#5B9B95"></div>
+                </div>
+                <span class="shrink-0 text-xs tabular-nums text-muted">53%</span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Marcus Brookes" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Marcus Brookes</span>
+                        </span>
+            </td>
+            <td class="text-right"><span class="chip bg-teal-soft text-teal-ink">Live</span></td>
+          </tr>
+          <tr class="is-clickable" data-ov-open="judging.html">
+            <td>
+              <a href="judging.html" class="block min-w-0 text-left">
+                <span class="block font-bold">Street &amp; Portrait</span>
+                <span class="mt-0.5 block text-xs text-stone-500">The human condition</span>
+              </a>
+            </td>
+            <td class="tabular-nums text-stone-600">17 entries</td>
+            <td class="w-40">
+              <div class="flex items-center gap-3">
+                <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                  <div class="h-full rounded-full" style="width:59%;background:#F05A47"></div>
+                </div>
+                <span class="shrink-0 text-xs tabular-nums text-muted">59%</span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Sofia Eze" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Sofia Eze</span>
+                        </span>
+            </td>
+            <td class="text-right"><span class="chip bg-teal-soft text-teal-ink">Live</span></td>
+          </tr>
+          <tr class="is-clickable" data-ov-open="judging.html">
+            <td>
+              <a href="judging.html" class="block min-w-0 text-left">
+                <span class="block font-bold">Architecture</span>
+                <span class="mt-0.5 block text-xs text-stone-500">Form &amp; function</span>
+              </a>
+            </td>
+            <td class="tabular-nums text-stone-600">18 entries</td>
+            <td class="w-40">
+              <div class="flex items-center gap-3">
+                <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                  <div class="h-full rounded-full" style="width:50%;background:#382A52"></div>
+                </div>
+                <span class="shrink-0 text-xs tabular-nums text-muted">50%</span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Yara Martins" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Yara Martins</span>
+                        </span>
+            </td>
+            <td class="text-right"><span class="chip bg-teal-soft text-teal-ink">Live</span></td>
+          </tr>
+          <tr class="is-clickable" data-ov-open="judging.html">
+            <td>
+              <a href="judging.html" class="block min-w-0 text-left">
+                <span class="block font-bold">Wildlife</span>
+                <span class="mt-0.5 block text-xs text-stone-500">Sponsored by Terra Fund</span>
+              </a>
+            </td>
+            <td class="tabular-nums text-stone-600">18 entries</td>
+            <td class="w-40">
+              <div class="flex items-center gap-3">
+                <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                  <div class="h-full rounded-full" style="width:50%;background:#A66A00"></div>
+                </div>
+                <span class="shrink-0 text-xs tabular-nums text-muted">50%</span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Deniz Kaya" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Deniz Kaya</span>
+                        </span>
+            </td>
+            <td class="text-right"><span class="chip bg-teal-soft text-teal-ink">Live</span></td>
+          </tr>
+          <tr class="is-clickable" data-ov-open="judging.html">
+            <td>
+              <a href="judging.html" class="block min-w-0 text-left">
+                <span class="block font-bold">Photojournalism</span>
+                <span class="mt-0.5 block text-xs text-stone-500">Reportage &amp; essay</span>
+              </a>
+            </td>
+            <td class="tabular-nums text-stone-600">19 entries</td>
+            <td class="w-40">
+              <div class="flex items-center gap-3">
+                <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                  <div class="h-full rounded-full" style="width:47%;background:#347A76"></div>
+                </div>
+                <span class="shrink-0 text-xs tabular-nums text-muted">47%</span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Grace Lam" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Grace Lam</span>
+                        </span>
+            </td>
+            <td class="text-right"><span class="chip bg-amber-soft text-amber-ink">Needs attention</span></td>
+          </tr>
+          <tr class="is-clickable" data-ov-open="judging.html">
+            <td>
+              <a href="judging.html" class="block min-w-0 text-left">
+                <span class="block font-bold">Experimental</span>
+                <span class="mt-0.5 block text-xs text-stone-500">Process &amp; abstraction</span>
+              </a>
+            </td>
+            <td class="tabular-nums text-stone-600">17 entries</td>
+            <td class="w-40">
+              <div class="flex items-center gap-3">
+                <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                  <div class="h-full rounded-full" style="width:41%;background:#7A5AA8"></div>
+                </div>
+                <span class="shrink-0 text-xs tabular-nums text-muted">41%</span>
+              </div>
+            </td>
+            <td>
+                        <span class="flex items-center gap-2">
+                          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Tobias Reuter" loading="lazy" class="h-8 w-8 shrink-0 rounded-full bg-fog object-cover">
+                          <span class="truncate">Tobias Reuter</span>
+                        </span>
+            </td>
+            <td class="text-right"><span class="chip bg-amber-soft text-amber-ink">Needs attention</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <div class="space-y-6" data-state="archived" hidden>
+    <section class="hero" data-archive-hero></section>
+    <div class="grid grid-cols-2 gap-4 sm:grid-cols-4" data-archive-stats></div>
+    <section class="card overflow-hidden">
+      <div class="card-pad">
+        <div class="section-head">
+          <div class="min-w-0">
+            <p class="kicker">The record</p>
+            <h2 class="section-title">Every entry, as it finished</h2>
+            <p class="section-note max-w-2xl">
+              Ordered the way the results were read out: by category, then by place, then by
+              score. Scores are final and the awards were frozen when the season was settled.
+            </p>
+          </div>
+          <div class="flex items-center gap-2" data-archive-filters></div>
+        </div>
+      </div>
+      <div data-archive-empty></div>
+      <div class="table-wrap">
+        <table class="lumen-table min-w-[860px]">
+          <thead>
+          <tr>
+            <th scope="col">Entry</th>
+            <th scope="col">Photographer</th>
+            <th scope="col">Category</th>
+            <th scope="col">Submitted</th>
+            <th scope="col">Jurors</th>
+            <th scope="col">Score</th>
+            <th scope="col" class="text-right">Result</th>
+          </tr>
+          </thead>
+          <tbody data-archive-rows></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
