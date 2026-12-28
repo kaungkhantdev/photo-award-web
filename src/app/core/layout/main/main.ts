@@ -5,7 +5,6 @@ import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { Logo } from '../../../shared/logo/logo';
-import { MatButton } from '@angular/material/button';
 import { NavSection, RailNav } from '../../../shared/rail-nav/rail-nav';
 import { ENTRANT_NAV } from '../../../features/entrant/entrant.nav';
 import { JUDGE_NAV } from '../../../features/judge/judge.nav';
@@ -20,7 +19,7 @@ const PORTALS: Record<string, { name: string; nav: readonly NavSection[] }> = {
 };
 
 @Component({
-  imports: [MatSidenavModule, RouterLink, RouterOutlet, Logo, MatButton, RailNav],
+  imports: [MatSidenavModule, RouterLink, RouterOutlet, Logo, RailNav],
   selector: 'app-main',
   styleUrl: './main.css',
   templateUrl: './main.html',

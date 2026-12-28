@@ -7,9 +7,9 @@ export const ENTRANT_NAV: readonly NavSection[] = [
   {
     heading: 'Your season',
     items: [
-      { label: 'My season', link: '/organize/entrant', icon: 'home', exact: true },
-      { label: 'My entries', link: '/organize/entrant/entry', icon: 'image', countKey: 'mine' },
-      { label: 'How to enter', link: '/organize/entrant/guide', icon: 'info' },
+      { label: 'My season', link: '/console/entrant', icon: 'home', exact: true },
+      { label: 'My entries', link: '/console/entrant/entry', icon: 'image', countKey: 'mine' },
+      { label: 'How to enter', link: '/console/entrant/guide', icon: 'info' },
     ],
   },
 ];
