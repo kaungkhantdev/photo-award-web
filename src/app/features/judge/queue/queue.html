@@ -1,0 +1,726 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <section class="card card-pad">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-4">
+          <div class="grid shrink-0 place-items-center rounded-full p-1" style="width:48px;height:48px;background:conic-gradient(#D6F268 73%, #E6E4DD 0)">
+            <span class="grid h-full w-full place-items-center rounded-full bg-white text-2xs font-bold tabular-nums">73%</span>
+          </div>
+          <div>
+            <p class="text-sm font-bold">29 of 40 entries reviewed</p>
+            <p class="mt-0.5 text-xs text-stone-500">11 still to see · Your scores stay private until the round closes.</p>
+          </div>
+        </div>
+        <!-- The one thing to do next, whichever pile is showing: the head of the
+             review pile, on its own page. -->
+        <a matButton="filled" routerLink="/console/judge/queue/entry_2026_43" [queryParams]="{ filter: 'todo' }">Continue reviewing →</a>
+      </div>
+    </section>
+
+    <!-- Static data, written out: each pile shows its first page of twelve. The
+         paginator moves ?page= and its range, but the tiles stay the first
+         twelve — there is no list behind them to slice. -->
+    <section class="card card-pad">
+      <!-- Four filters, four addresses: ?filter=… is a link, so the back
+           button and a bookmark both land on the pile you were in. -->
+      <ng-template #filterPills>
+        <div class="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter the queue">
+        <a routerLink="/console/judge/queue" [queryParams]="{ filter: 'todo' }" class="chip-toggle chip-toggle-sm" [class.active]="filter() === 'todo'"
+           [attr.aria-current]="filter() === 'todo' ? 'page' : null">To review<span class="tabular-nums" [class]="filter() === 'todo' ? 'text-white/70' : 'text-stone-500'">11</span></a>
+        <a routerLink="/console/judge/queue" [queryParams]="{ filter: 'scored' }" class="chip-toggle chip-toggle-sm" [class.active]="filter() === 'scored'"
+           [attr.aria-current]="filter() === 'scored' ? 'page' : null">Scored<span class="tabular-nums" [class]="filter() === 'scored' ? 'text-white/70' : 'text-stone-500'">29</span></a>
+        <a routerLink="/console/judge/queue" [queryParams]="{ filter: 'shortlisted' }" class="chip-toggle chip-toggle-sm" [class.active]="filter() === 'shortlisted'"
+           [attr.aria-current]="filter() === 'shortlisted' ? 'page' : null">Shortlisted<span class="tabular-nums" [class]="filter() === 'shortlisted' ? 'text-white/70' : 'text-stone-500'">6</span></a>
+        <a routerLink="/console/judge/queue" [queryParams]="{ filter: 'all' }" class="chip-toggle chip-toggle-sm" [class.active]="filter() === 'all'"
+           [attr.aria-current]="filter() === 'all' ? 'page' : null">All<span class="tabular-nums" [class]="filter() === 'all' ? 'text-white/70' : 'text-stone-500'">40</span></a>
+        </div>
+      </ng-template>
+      @switch (filter()) {
+      @case ('todo') {
+        <div #pileHead class="section-head scroll-mt-6">
+          <div class="min-w-0">
+            <p class="kicker">Review queue</p>
+            <h2 class="section-title">To review</h2>
+            <p class="section-note max-w-2xl">Assigned to you and not yet scored, in the order they were drawn. Open one to score it.</p>
+          </div>
+        </div>
+        <ng-container *ngTemplateOutlet="filterPills" />
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-label="To review">
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_43'" routerLink="/console/judge/queue/entry_2026_43" [queryParams]="{ filter: 'todo' }"
+                 aria-label="A Winter Signal, NA-0322, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Winter Signal</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0322 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_85'" routerLink="/console/judge/queue/entry_2026_85" [queryParams]="{ filter: 'todo' }"
+                 aria-label="A Second Orchard, NA-0364, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Second Orchard</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0364 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_81'" routerLink="/console/judge/queue/entry_2026_81" [queryParams]="{ filter: 'todo' }"
+                 aria-label="The Quarry at Dusk, AR-0360, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Quarry at Dusk</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0360 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_37'" routerLink="/console/judge/queue/entry_2026_37" [queryParams]="{ filter: 'todo' }"
+                 aria-label="The Balcony at Closing Time, NA-0316, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Balcony at Closing Time</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0316 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_21'" routerLink="/console/judge/queue/entry_2026_21" [queryParams]="{ filter: 'todo' }"
+                 aria-label="Every Door Faces East, AR-0300, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Every Door Faces East</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0300 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_63'" routerLink="/console/judge/queue/entry_2026_63" [queryParams]="{ filter: 'todo' }"
+                 aria-label="Loud Meadow, AR-0342, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Loud Meadow</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0342 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_105'" routerLink="/console/judge/queue/entry_2026_105" [queryParams]="{ filter: 'todo' }"
+                 aria-label="A Long Balcony, AR-0384, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Long Balcony</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0384 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_17'" routerLink="/console/judge/queue/entry_2026_17" [queryParams]="{ filter: 'todo' }"
+                 aria-label="Night Shift, PH-0296, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Night Shift</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0296 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_59'" routerLink="/console/judge/queue/entry_2026_59" [queryParams]="{ filter: 'todo' }"
+                 aria-label="Long Chorus, PH-0338, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Long Chorus</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0338 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_101'" routerLink="/console/judge/queue/entry_2026_101" [queryParams]="{ filter: 'todo' }"
+                 aria-label="The Chorus at Monsoon, PH-0380, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Chorus at Monsoon</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0380 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_97'" routerLink="/console/judge/queue/entry_2026_97" [queryParams]="{ filter: 'todo' }"
+                 aria-label="Cold Signal, NA-0376, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Cold Signal</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0376 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+        </ul>
+        <mat-paginator class="lumen-paginator mt-5 border-t border-line pt-1" [length]="11" [pageSize]="pageSize"
+                       [pageIndex]="pageIndex(11)" [hidePageSize]="true" (page)="onPage($event)" aria-label="Pages of this pile" />
+      }
+      @case ('scored') {
+        <div #pileHead class="section-head scroll-mt-6">
+          <div class="min-w-0">
+            <p class="kicker">Review queue</p>
+            <h2 class="section-title">Scored</h2>
+            <p class="section-note max-w-2xl">Everything you have marked, best first. You can change a mark until the round closes.</p>
+          </div>
+        </div>
+        <ng-container *ngTemplateOutlet="filterPills" />
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-label="Scored">
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_8'" routerLink="/console/judge/queue/entry_2026_8" [queryParams]="{ filter: 'scored' }"
+                 aria-label="The Ferryman’s Daughter, PH-0287, scored 9.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Ferryman’s Daughter</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0287 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_54'" routerLink="/console/judge/queue/entry_2026_54" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Stairwell Weather, AR-0333, scored 9.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Stairwell Weather</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0333 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_12'" routerLink="/console/judge/queue/entry_2026_12" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Low Tide, High Noon, NA-0291, scored 9.0 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.0</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Low Tide, High Noon</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0291 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_33'" routerLink="/console/judge/queue/entry_2026_33" [queryParams]="{ filter: 'scored' }"
+                 aria-label="A Field Holding Its Breath, NA-0312, scored 8.2 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">8.2</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Field Holding Its Breath</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0312 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_3'" routerLink="/console/judge/queue/entry_2026_3" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Two Umbrellas, PH-0282, scored 8.1 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">8.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Two Umbrellas</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0282 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_47'" routerLink="/console/judge/queue/entry_2026_47" [queryParams]="{ filter: 'scored' }"
+                 aria-label="The Orchard After Rain, NA-0326, scored 8.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">8.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Orchard After Rain</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0326 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_26'" routerLink="/console/judge/queue/entry_2026_26" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Concrete Psalm, AR-0305, scored 8.0 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">8.0</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Concrete Psalm</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0305 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_91'" routerLink="/console/judge/queue/entry_2026_91" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Waiting Room, 6 a.m., PH-0370, scored 7.9 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.9</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Waiting Room, 6 a.m.</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0370 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_70'" routerLink="/console/judge/queue/entry_2026_70" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Salt Road, NA-0349, scored 7.8 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.8</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Salt Road</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0349 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_75'" routerLink="/console/judge/queue/entry_2026_75" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Glass House, North Light, AR-0354, scored 7.8 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.8</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Glass House, North Light</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0354 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_40'" routerLink="/console/judge/queue/entry_2026_40" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Fog Over the Weir, NA-0319, scored 7.2 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.2</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Fog Over the Weir</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0319 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_51'" routerLink="/console/judge/queue/entry_2026_51" [queryParams]="{ filter: 'scored' }"
+                 aria-label="Parking Level Four, AR-0330, scored 7.2 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.2</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Parking Level Four</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0330 · Architecture</span>
+                </span>
+              </a>
+            </li>
+        </ul>
+        <mat-paginator class="lumen-paginator mt-5 border-t border-line pt-1" [length]="29" [pageSize]="pageSize"
+                       [pageIndex]="pageIndex(29)" [hidePageSize]="true" (page)="onPage($event)" aria-label="Pages of this pile" />
+      }
+      @case ('shortlisted') {
+        <div #pileHead class="section-head scroll-mt-6">
+          <div class="min-w-0">
+            <p class="kicker">Review queue</p>
+            <h2 class="section-title">Shortlisted</h2>
+            <p class="section-note max-w-2xl">The pictures you starred. A private note to yourself, not a vote.</p>
+          </div>
+        </div>
+        <ng-container *ngTemplateOutlet="filterPills" />
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-label="Shortlisted">
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_8'" routerLink="/console/judge/queue/entry_2026_8" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="The Ferryman’s Daughter, PH-0287, scored 9.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Ferryman’s Daughter</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0287 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_54'" routerLink="/console/judge/queue/entry_2026_54" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Stairwell Weather, AR-0333, scored 9.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Stairwell Weather</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0333 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_12'" routerLink="/console/judge/queue/entry_2026_12" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Low Tide, High Noon, NA-0291, scored 9.0 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.0</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Low Tide, High Noon</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0291 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_47'" routerLink="/console/judge/queue/entry_2026_47" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="The Orchard After Rain, NA-0326, scored 8.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">8.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Orchard After Rain</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0326 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_91'" routerLink="/console/judge/queue/entry_2026_91" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Waiting Room, 6 a.m., PH-0370, scored 7.9 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.9</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Waiting Room, 6 a.m.</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0370 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_70'" routerLink="/console/judge/queue/entry_2026_70" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Salt Road, NA-0349, scored 7.8 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.8</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Salt Road</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0349 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+        </ul>
+        <mat-paginator class="lumen-paginator mt-5 border-t border-line pt-1" [length]="6" [pageSize]="pageSize"
+                       [pageIndex]="pageIndex(6)" [hidePageSize]="true" (page)="onPage($event)" aria-label="Pages of this pile" />
+      }
+      @case ('all') {
+        <div #pileHead class="section-head scroll-mt-6">
+          <div class="min-w-0">
+            <p class="kicker">Review queue</p>
+            <h2 class="section-title">All</h2>
+            <p class="section-note max-w-2xl">Every entry assigned to you this round.</p>
+          </div>
+        </div>
+        <ng-container *ngTemplateOutlet="filterPills" />
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-label="All">
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_43'" routerLink="/console/judge/queue/entry_2026_43" [queryParams]="{ filter: 'all' }"
+                 aria-label="A Winter Signal, NA-0322, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Winter Signal</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0322 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_85'" routerLink="/console/judge/queue/entry_2026_85" [queryParams]="{ filter: 'all' }"
+                 aria-label="A Second Orchard, NA-0364, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Second Orchard</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0364 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_81'" routerLink="/console/judge/queue/entry_2026_81" [queryParams]="{ filter: 'all' }"
+                 aria-label="The Quarry at Dusk, AR-0360, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Quarry at Dusk</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0360 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_37'" routerLink="/console/judge/queue/entry_2026_37" [queryParams]="{ filter: 'all' }"
+                 aria-label="The Balcony at Closing Time, NA-0316, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Balcony at Closing Time</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0316 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_21'" routerLink="/console/judge/queue/entry_2026_21" [queryParams]="{ filter: 'all' }"
+                 aria-label="Every Door Faces East, AR-0300, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Every Door Faces East</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0300 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_63'" routerLink="/console/judge/queue/entry_2026_63" [queryParams]="{ filter: 'all' }"
+                 aria-label="Loud Meadow, AR-0342, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Loud Meadow</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0342 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_105'" routerLink="/console/judge/queue/entry_2026_105" [queryParams]="{ filter: 'all' }"
+                 aria-label="A Long Balcony, AR-0384, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">A Long Balcony</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0384 · Architecture</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_17'" routerLink="/console/judge/queue/entry_2026_17" [queryParams]="{ filter: 'all' }"
+                 aria-label="Night Shift, PH-0296, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Night Shift</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0296 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_59'" routerLink="/console/judge/queue/entry_2026_59" [queryParams]="{ filter: 'all' }"
+                 aria-label="Long Chorus, PH-0338, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Long Chorus</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0338 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_101'" routerLink="/console/judge/queue/entry_2026_101" [queryParams]="{ filter: 'all' }"
+                 aria-label="The Chorus at Monsoon, PH-0380, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Chorus at Monsoon</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0380 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_97'" routerLink="/console/judge/queue/entry_2026_97" [queryParams]="{ filter: 'all' }"
+                 aria-label="Cold Signal, NA-0376, not scored yet">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                    <span class="chip bg-white text-ink shadow-sm">To score</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">Cold Signal</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0376 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a class="entry-tile" [class.active]="from() === 'entry_2026_8'" routerLink="/console/judge/queue/entry_2026_8" [queryParams]="{ filter: 'all' }"
+                 aria-label="The Ferryman’s Daughter, PH-0287, scored 9.1 out of 10, shortlisted">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2 flex items-center gap-1.5">
+                  <span class="grid h-6 w-6 place-items-center rounded-full bg-white text-xs text-ink shadow-sm">★</span>
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3">
+                  <span class="block truncate text-sm font-bold">The Ferryman’s Daughter</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0287 · Street &amp; Portrait</span>
+                </span>
+              </a>
+            </li>
+        </ul>
+        <mat-paginator class="lumen-paginator mt-5 border-t border-line pt-1" [length]="40" [pageSize]="pageSize"
+                       [pageIndex]="pageIndex(40)" [hidePageSize]="true" (page)="onPage($event)" aria-label="Pages of this pile" />
+      }
+      }
+    </section>
+  </div>
+</main>

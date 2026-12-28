@@ -1,0 +1,159 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <section class="card card-pad">
+      @let left = 6 - removed().size;
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Working selection</p>
+          <h2 class="section-title">Your shortlist</h2>
+          <p class="section-note max-w-2xl">
+            Star the pictures that stay with you as you work. A shortlist is a private
+            thinking tool, not a vote — nothing here is shared with the other jurors
+            or counted towards the result.
+          </p>
+        </div>
+        <span class="chip chip-neutral tabular-nums">{{ left }} {{ left === 1 ? 'entry' : 'entries' }}</span>
+      </div>
+
+      @if (left) {
+        <!-- The queue's tile. A list item rather than the link itself, because it
+             also holds the remove button and a button cannot sit inside a link;
+             the text leaves room for it on the right. -->
+        <ul class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4" aria-label="Your shortlist">
+          @if (!removed().has('entry_2026_8')) {
+            <li class="entry-tile relative">
+              <a class="block" routerLink="/console/judge/queue/entry_2026_8" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="The Ferryman’s Daughter, PH-0287, scored 9.1 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3 pr-14">
+                  <span class="block truncate text-sm font-bold">The Ferryman’s Daughter</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0287 · Street &amp; Portrait</span>
+                </span>
+              </a>
+              <button type="button" class="btn-icon btn-icon-quiet absolute bottom-1.5 right-1.5"
+                      aria-label="Remove The Ferryman’s Daughter from your shortlist" (click)="remove('entry_2026_8', 'The Ferryman’s Daughter')">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </li>
+          }
+          @if (!removed().has('entry_2026_54')) {
+            <li class="entry-tile relative">
+              <a class="block" routerLink="/console/judge/queue/entry_2026_54" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Stairwell Weather, AR-0333, scored 9.1 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.1</span>
+                  </span>
+                </span>
+                <span class="block p-3 pr-14">
+                  <span class="block truncate text-sm font-bold">Stairwell Weather</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#AR-0333 · Architecture</span>
+                </span>
+              </a>
+              <button type="button" class="btn-icon btn-icon-quiet absolute bottom-1.5 right-1.5"
+                      aria-label="Remove Stairwell Weather from your shortlist" (click)="remove('entry_2026_54', 'Stairwell Weather')">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </li>
+          }
+          @if (!removed().has('entry_2026_12')) {
+            <li class="entry-tile relative">
+              <a class="block" routerLink="/console/judge/queue/entry_2026_12" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Low Tide, High Noon, NA-0291, scored 9.0 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">9.0</span>
+                  </span>
+                </span>
+                <span class="block p-3 pr-14">
+                  <span class="block truncate text-sm font-bold">Low Tide, High Noon</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0291 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+              <button type="button" class="btn-icon btn-icon-quiet absolute bottom-1.5 right-1.5"
+                      aria-label="Remove Low Tide, High Noon from your shortlist" (click)="remove('entry_2026_12', 'Low Tide, High Noon')">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </li>
+          }
+          @if (!removed().has('entry_2026_47')) {
+            <li class="entry-tile relative">
+              <a class="block" routerLink="/console/judge/queue/entry_2026_47" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="The Orchard After Rain, NA-0326, scored 8.1 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">8.1</span>
+                  </span>
+                </span>
+                <span class="block p-3 pr-14">
+                  <span class="block truncate text-sm font-bold">The Orchard After Rain</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0326 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+              <button type="button" class="btn-icon btn-icon-quiet absolute bottom-1.5 right-1.5"
+                      aria-label="Remove The Orchard After Rain from your shortlist" (click)="remove('entry_2026_47', 'The Orchard After Rain')">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </li>
+          }
+          @if (!removed().has('entry_2026_91')) {
+            <li class="entry-tile relative">
+              <a class="block" routerLink="/console/judge/queue/entry_2026_91" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Waiting Room, 6 a.m., PH-0370, scored 7.9 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.9</span>
+                  </span>
+                </span>
+                <span class="block p-3 pr-14">
+                  <span class="block truncate text-sm font-bold">Waiting Room, 6 a.m.</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#PH-0370 · Street &amp; Portrait</span>
+                </span>
+              </a>
+              <button type="button" class="btn-icon btn-icon-quiet absolute bottom-1.5 right-1.5"
+                      aria-label="Remove Waiting Room, 6 a.m. from your shortlist" (click)="remove('entry_2026_91', 'Waiting Room, 6 a.m.')">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </li>
+          }
+          @if (!removed().has('entry_2026_70')) {
+            <li class="entry-tile relative">
+              <a class="block" routerLink="/console/judge/queue/entry_2026_70" [queryParams]="{ filter: 'shortlisted' }"
+                 aria-label="Salt Road, NA-0349, scored 7.8 out of 10">
+                <span class="relative block aspect-[4/3] bg-fog">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=640&amp;q=70" alt="" loading="lazy" class="h-full w-full object-cover">
+                  <span aria-hidden="true" class="absolute right-2 top-2">
+                    <span class="chip bg-citron text-ink tabular-nums shadow-sm">7.8</span>
+                  </span>
+                </span>
+                <span class="block p-3 pr-14">
+                  <span class="block truncate text-sm font-bold">Salt Road</span>
+                  <span class="mt-0.5 block truncate text-xs text-stone-500">#NA-0349 · Nature &amp; Landscape</span>
+                </span>
+              </a>
+              <button type="button" class="btn-icon btn-icon-quiet absolute bottom-1.5 right-1.5"
+                      aria-label="Remove Salt Road from your shortlist" (click)="remove('entry_2026_70', 'Salt Road')">
+                <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </li>
+          }
+        </ul>
+      } @else {
+        <div class="grid place-items-center px-6 py-14 text-center">
+          <p class="text-3xl" aria-hidden="true">✦</p>
+          <p class="mt-3 font-display text-xl">Nothing starred yet</p>
+          <p class="mt-1 max-w-sm text-sm leading-relaxed text-muted">Use the star on an entry’s photograph and it will collect here.</p>
+        </div>
+      }
+    </section>
+  </div>
+</main>

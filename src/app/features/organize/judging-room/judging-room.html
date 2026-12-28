@@ -1,0 +1,399 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <section class="card card-pad">
+      <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+        <div class="min-w-0">
+          <p class="kicker" data-round-label>Round 1 of 2</p>
+          <h2 class="section-title" data-round-window>20 Sep 2026 → 11 Oct 2026</h2>
+          <p class="section-note max-w-xl">
+            Each entry needs <span class="tabular-nums" data-need-scores>3</span> independent scores before it
+            can be ranked. <span data-round-note>The scoring window has closed.</span>
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-2">
+            <span data-round-tools><button type="button" data-act="assign-all" class="btn btn-primary">Assign all unassigned</button></span>
+            <a href="../judge/index.html" class="btn btn-secondary">Open judge workspace ↗</a>
+            <span data-round-panels><span class="chip bg-citron-soft text-citron-ink">Every panel is full</span></span>
+          </div>
+        </div>
+        <div class="card-inset flex shrink-0 items-center gap-4">
+          <div class="shrink-0" data-round-ring>
+            <div class="grid shrink-0 place-items-center rounded-full p-1" style="width:84px;height:84px;background:conic-gradient(#D6F268 50%, #E6E4DD 0)">
+              <span class="grid h-full w-full place-items-center rounded-full bg-white text-base font-bold tabular-nums">50%</span>
+            </div>
+          </div>
+          <div class="min-w-0">
+            <p class="text-sm font-bold leading-tight">Round complete</p>
+            <p class="mt-1 text-xs leading-relaxed text-stone-500" data-round-complete>60 of 113 entries carry a full set of scores.</p>
+          </div>
+        </div>
+      </div>
+      <dl class="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
+        <div>
+          <dt class="kicker">Entries in play</dt>
+          <dd class="mt-1 font-display text-2xl leading-none tabular-nums" data-stat-entries>113</dd>
+          <p class="mt-1 text-xs text-stone-500">excludes drafts</p>
+        </div>
+        <div>
+          <dt class="kicker">Awaiting scores</dt>
+          <dd class="mt-1 font-display text-2xl leading-none tabular-nums" data-stat-awaiting>53</dd>
+          <p class="mt-1 text-xs text-stone-500">short of a full panel</p>
+        </div>
+        <div>
+          <dt class="kicker">Judges scoring</dt>
+          <dd class="mt-1 font-display text-2xl leading-none tabular-nums" data-stat-judges>7</dd>
+          <p class="mt-1 text-xs text-stone-500" data-stat-judges-note>1 invitation pending</p>
+          <!-- Each juror's own progress lives on the Judges page, with the
+               roster it belongs to; this room is about the entries. -->
+          <a href="judges.html" class="mt-1 inline-block text-xs font-bold text-ink underline underline-offset-4">See each judge →</a>
+        </div>
+        <div>
+          <dt class="kicker">Average score</dt>
+          <dd class="mt-1 font-display text-2xl leading-none tabular-nums" data-stat-avg>6.9</dd>
+          <p class="mt-1 text-xs text-stone-500">weighted, out of 10</p>
+        </div>
+      </dl>
+    </section>
+    <section class="space-y-4">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Coverage</p>
+          <h2 class="section-title">By category</h2>
+          <!-- Half of this sentence describes Auto-assign, which a closed
+               edition does not offer, so the script owns the wording. -->
+          <p class="section-note max-w-2xl" data-coverage-note>Drafts and withdrawn work are left out. “Fully scored” means <span class="tabular-nums">3</span> or more scores are in; Auto-assign tops up every under-panelled entry in that row.</p>
+        </div>
+      </div>
+      <div class="card overflow-hidden">
+        <div class="table-wrap">
+          <table class="lumen-table min-w-[760px]">
+            <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col">Entries</th>
+              <th scope="col">Fully scored</th>
+              <th scope="col">Partial</th>
+              <th scope="col">Not started</th>
+              <th scope="col">Avg score</th>
+              <th scope="col" class="text-right">Panel</th>
+            </tr>
+            </thead>
+            <tbody data-coverage-rows>
+            <tr>
+              <td>
+                          <span class="flex items-center gap-2.5">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:#5B9B95"></span>
+                            <span class="min-w-0">
+                              <span class="block font-semibold">Nature &amp; Landscape</span>
+                              <span class="block text-xs text-stone-500">Sponsored by Wander</span>
+                            </span>
+                          </span>
+              </td>
+              <td class="tabular-nums">17</td>
+              <td class="tabular-nums font-semibold text-citron-ink">9</td>
+              <td class="tabular-nums">5</td>
+              <td class="tabular-nums font-semibold text-amber-ink">3</td>
+              <td class="tabular-nums font-semibold">7.0</td>
+              <td class="text-right">
+                <button type="button" data-autocat="cat_2026_nature" class="btn btn-secondary btn-sm" disabled aria-label="Panels full in Nature &amp; Landscape">
+                  Panels full
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                          <span class="flex items-center gap-2.5">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:#F05A47"></span>
+                            <span class="min-w-0">
+                              <span class="block font-semibold">Street &amp; Portrait</span>
+                              <span class="block text-xs text-stone-500">The human condition</span>
+                            </span>
+                          </span>
+              </td>
+              <td class="tabular-nums">17</td>
+              <td class="tabular-nums font-semibold text-citron-ink">10</td>
+              <td class="tabular-nums">5</td>
+              <td class="tabular-nums font-semibold text-amber-ink">2</td>
+              <td class="tabular-nums font-semibold">6.7</td>
+              <td class="text-right">
+                <button type="button" data-autocat="cat_2026_street" class="btn btn-secondary btn-sm" disabled aria-label="Panels full in Street &amp; Portrait">
+                  Panels full
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                          <span class="flex items-center gap-2.5">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:#382A52"></span>
+                            <span class="min-w-0">
+                              <span class="block font-semibold">Architecture</span>
+                              <span class="block text-xs text-stone-500">Form &amp; function</span>
+                            </span>
+                          </span>
+              </td>
+              <td class="tabular-nums">18</td>
+              <td class="tabular-nums font-semibold text-citron-ink">9</td>
+              <td class="tabular-nums">6</td>
+              <td class="tabular-nums font-semibold text-amber-ink">3</td>
+              <td class="tabular-nums font-semibold">7.2</td>
+              <td class="text-right">
+                <button type="button" data-autocat="cat_2026_architecture" class="btn btn-secondary btn-sm" disabled aria-label="Panels full in Architecture">
+                  Panels full
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                          <span class="flex items-center gap-2.5">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:#A66A00"></span>
+                            <span class="min-w-0">
+                              <span class="block font-semibold">Wildlife</span>
+                              <span class="block text-xs text-stone-500">Sponsored by Terra Fund</span>
+                            </span>
+                          </span>
+              </td>
+              <td class="tabular-nums">18</td>
+              <td class="tabular-nums font-semibold text-citron-ink">9</td>
+              <td class="tabular-nums">7</td>
+              <td class="tabular-nums font-semibold text-amber-ink">2</td>
+              <td class="tabular-nums font-semibold">6.6</td>
+              <td class="text-right">
+                <button type="button" data-autocat="cat_2026_wildlife" class="btn btn-secondary btn-sm" disabled aria-label="Panels full in Wildlife">
+                  Panels full
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                          <span class="flex items-center gap-2.5">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:#347A76"></span>
+                            <span class="min-w-0">
+                              <span class="block font-semibold">Photojournalism</span>
+                              <span class="block text-xs text-stone-500">Reportage &amp; essay</span>
+                            </span>
+                          </span>
+              </td>
+              <td class="tabular-nums">19</td>
+              <td class="tabular-nums font-semibold text-citron-ink">9</td>
+              <td class="tabular-nums">8</td>
+              <td class="tabular-nums font-semibold text-amber-ink">2</td>
+              <td class="tabular-nums font-semibold">6.7</td>
+              <td class="text-right">
+                <button type="button" data-autocat="cat_2026_photojournalism" class="btn btn-secondary btn-sm" disabled aria-label="Panels full in Photojournalism">
+                  Panels full
+                </button>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                          <span class="flex items-center gap-2.5">
+                            <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:#7A5AA8"></span>
+                            <span class="min-w-0">
+                              <span class="block font-semibold">Experimental</span>
+                              <span class="block text-xs text-stone-500">Process &amp; abstraction</span>
+                            </span>
+                          </span>
+              </td>
+              <td class="tabular-nums">17</td>
+              <td class="tabular-nums font-semibold text-citron-ink">7</td>
+              <td class="tabular-nums">8</td>
+              <td class="tabular-nums font-semibold text-amber-ink">2</td>
+              <td class="tabular-nums font-semibold">7.0</td>
+              <td class="text-right">
+                <button type="button" data-autocat="cat_2026_experimental" class="btn btn-secondary btn-sm" disabled aria-label="Panels full in Experimental">
+                  Panels full
+                </button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+    <section class="space-y-4">
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Needs attention</p>
+          <h2 class="section-title" data-attention-title>Entries waiting on the jury</h2>
+        </div>
+        <p class="text-xs text-stone-500" data-attention-count>14 entries flagged</p>
+      </div>
+      <div class="card overflow-hidden">
+        <div data-attention-empty></div>
+        <ul class="divide-y divide-line" data-attention-rows>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_43" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Winter Signal" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">A Winter Signal</span>
+                        <span class="block truncate text-xs text-stone-500">NA-0322 · Nature &amp; Landscape</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_43" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for NA-0322">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_42" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Quiet Threshold" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Quiet Threshold</span>
+                        <span class="block truncate text-xs text-stone-500">EX-0321 · Experimental</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_42" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for EX-0321">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_85" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Second Orchard" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">A Second Orchard</span>
+                        <span class="block truncate text-xs text-stone-500">NA-0364 · Nature &amp; Landscape</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_85" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for NA-0364">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_41" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Bridge, Monsoon" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Bridge, Monsoon</span>
+                        <span class="block truncate text-xs text-stone-500">PH-0320 · Photojournalism</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_41" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for PH-0320">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_84" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Iron Harbour" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Iron Harbour</span>
+                        <span class="block truncate text-xs text-stone-500">EX-0363 · Experimental</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_84" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for EX-0363">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_83" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Cold Current" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Cold Current</span>
+                        <span class="block truncate text-xs text-stone-500">PH-0362 · Photojournalism</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_83" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for PH-0362">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_21" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Every Door Faces East" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Every Door Faces East</span>
+                        <span class="block truncate text-xs text-stone-500">AR-0300 · Architecture</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_21" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for AR-0300">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_64" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1444927714506-8492d94b4e3d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Corridor, Midwinter" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Corridor, Midwinter</span>
+                        <span class="block truncate text-xs text-stone-500">WI-0343 · Wildlife</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_64" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for WI-0343">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_63" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Loud Meadow" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Loud Meadow</span>
+                        <span class="block truncate text-xs text-stone-500">AR-0342 · Architecture</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_63" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for AR-0342">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_106" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Open Bridge" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">A Open Bridge</span>
+                        <span class="block truncate text-xs text-stone-500">WI-0385 · Wildlife</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_106" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for WI-0385">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_19" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Paper Moon" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">Paper Moon</span>
+                        <span class="block truncate text-xs text-stone-500">NA-0298 · Nature &amp; Landscape</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_19" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for NA-0298">Fix</button>
+          </li>
+          <li class="flex items-center gap-3 px-4 py-3 transition hover:bg-surface">
+            <button type="button" data-open="entry_2026_62" class="flex min-w-0 flex-1 items-center gap-3 text-left">
+                      <span class="h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-fog">
+                        <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="A Small Balcony" loading="lazy" class="h-full w-full object-cover">
+                      </span>
+              <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold">A Small Balcony</span>
+                        <span class="block truncate text-xs text-stone-500">ST-0341 · Street &amp; Portrait</span>
+                        <span class="mt-0.5 block truncate text-xs font-semibold text-amber-ink">no scores yet</span>
+                      </span>
+            </button>
+            <button type="button" data-fix="entry_2026_62" class="btn btn-secondary btn-sm shrink-0" aria-label="Top up the panel for ST-0341">Fix</button>
+          </li>
+        </ul>
+        <div data-attention-more>
+          <div class="border-t border-line bg-surface px-4 py-3 text-center"><button type="button" data-act="more" class="btn btn-secondary btn-sm">+2 more waiting</button></div>
+        </div>
+      </div>
+    </section>
+    <section class="card card-pad">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start">
+        <div class="shrink-0" data-anon-badge>
+          <span class="grid h-11 w-11 place-items-center rounded-xl text-lg bg-plum text-citron" aria-hidden="true">◐</span>
+        </div>
+        <div class="min-w-0">
+          <p class="kicker">Anonymity</p>
+          <h2 class="section-title" data-anon-title>Photographer names are hidden from judges this round</h2>
+          <p class="section-note max-w-2xl" data-anon-note>In round 1 the jury sees the picture, its code and the artist statement — nothing else. Names, locations and past entries stay sealed until results are published. Declared conflicts of interest are still enforced quietly when panels are assigned.</p>
+          <a href="season.html#judging" class="btn btn-secondary mt-4">Change in settings</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>

@@ -1,0 +1,148 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <!-- Static data, written out: every entry address shows this one entry, the
+       head of the review pile. The class holds only what the juror is doing on
+       the page — the marks, the note and the star. -->
+  <div class="space-y-6">
+    <!-- Where the juror is: the pile, this entry's place in it, and the way
+         back. Previous and Next stay inside the pile they opened. -->
+    <nav class="card card-pad" aria-label="Entry navigation">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex min-w-0 items-center gap-3">
+          <a matButton="outlined" class="lumen-btn-sm shrink-0" routerLink="/console/judge/queue"
+             [queryParams]="{ filter: 'todo', from: 'entry_2026_43' }">← Queue</a>
+          <p class="min-w-0 truncate text-sm">
+            <span class="font-bold">To review</span>
+            <span class="text-stone-500 tabular-nums"> · 1 of 11</span>
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <!-- The head of the pile has nothing before it: an <a> cannot be
+               disabled, so Previous is a disabled button. -->
+          <button matButton="outlined" type="button" class="lumen-btn-sm" disabled>← Previous</button>
+          <a matButton="outlined" class="lumen-btn-sm" routerLink="/console/judge/queue/entry_2026_85"
+             [queryParams]="{ filter: 'todo' }" aria-label="Next: A Second Orchard">Next →</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- The picture and the scorecard side by side once both fit at a usable
+         size; stacked below that, picture first, since it is what is scored. -->
+    <div class="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(320px,380px)] xl:items-start">
+      <article id="stage" class="card min-w-0 overflow-hidden">
+        <div class="relative aspect-[4/3] bg-ink sm:aspect-[5/4]">
+          <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=1600&amp;q=85" alt="A Winter Signal" class="h-full w-full object-cover">
+          <div class="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-3 bg-gradient-to-t from-black/75 to-transparent p-4 text-white sm:p-5">
+            <div class="min-w-0">
+              <p class="kicker kicker-on-dark">Entry #NA-0322 · Nature &amp; Landscape</p>
+              <!-- Clamped so a long title cannot cover the photograph; the
+                   tooltip carries the rest. -->
+              <h2 class="mt-1 line-clamp-2 font-display text-2xl leading-tight sm:text-3xl" title="A Winter Signal">A Winter Signal</h2>
+            </div>
+            <!-- Stays a Lumen button: it sits on the photograph, and the dark-ground
+                 pair (.btn-on-dark, then white once on) has no Material twin. -->
+            <button type="button" class="btn btn-sm"
+                    [class]="shortlisted() ? 'bg-white text-ink hover:bg-fog' : 'btn-on-dark'"
+                    [attr.aria-pressed]="shortlisted()" (click)="toggleShortlist()">
+              {{ shortlisted() ? '★ Shortlisted' : '☆ Shortlist' }}
+            </button>
+          </div>
+        </div>
+        <div class="card-pad">
+          <p class="text-sm font-bold">Identity hidden until the round closes</p>
+          <p class="mt-1 text-xs text-stone-500">submitted 2 Sep 2026</p>
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="chip bg-plum-soft text-plum">Submitted</span>
+            <span class="chip chip-neutral">Leica M6 · 35mm Summicron</span>
+          </div>
+          <!-- The statement is read beside the picture, not behind a button: it
+               is part of what is being judged. Set as a quote, the same way the
+               entrant sees their own. -->
+          <figure class="mt-5 border-t border-line pt-5">
+            <figcaption class="kicker">Artist statement</figcaption>
+            <blockquote class="statement mt-2">A pause in the movement of a city. I was drawn to the small distance between two people sharing the same platform, each held inside a different afternoon.</blockquote>
+          </figure>
+        </div>
+      </article>
+
+      <!-- Sticks beside the photograph from xl (.sticky-panel), so the marks
+           stay in reach while the juror reads the statement. -->
+      <div class="sticky-panel min-w-0">
+        <section id="scorecard" class="card card-pad" aria-labelledby="scorecard-title">
+          <div class="section-head">
+            <div class="min-w-0">
+              <p class="kicker">Private scorecard</p>
+              <h2 id="scorecard-title" class="section-title">Your assessment</h2>
+            </div>
+            <span class="chip tabular-nums" [class]="complete() ? 'bg-citron text-ink' : 'chip-neutral'"
+                  aria-label="Weighted average">{{ weightedLabel() }}</span>
+          </div>
+          <!-- One choice of ten per criterion: a toggle group, so arrow keys move
+               the mark and a screen reader hears a radio group. Laid out by
+               .score-grid. -->
+          <div class="mt-5 space-y-5">
+              <div>
+                <div class="mb-2 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold">Visual impact <span class="chip chip-neutral tabular-nums">40%</span></p>
+                    <p class="mt-1 text-xs leading-snug text-stone-500">Does it hold you before you understand it?</p>
+                  </div>
+                  <span class="shrink-0 text-xs font-bold tabular-nums" [class]="scores().impact ? 'text-ink' : 'text-stone-500'">{{ scores().impact ? scores().impact + ' / 10' : 'Not scored' }}</span>
+                </div>
+                <mat-button-toggle-group class="score-grid" hideSingleSelectionIndicator
+                                         [value]="scores().impact" (change)="setScore('impact', $event.value)"
+                                         aria-label="Visual impact, 1 to 10">
+                  @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track n) {
+                    <mat-button-toggle [value]="n">{{ n }}</mat-button-toggle>
+                  }
+                </mat-button-toggle-group>
+              </div>
+              <div>
+                <div class="mb-2 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold">Originality <span class="chip chip-neutral tabular-nums">35%</span></p>
+                    <p class="mt-1 text-xs leading-snug text-stone-500">Have we seen this picture before?</p>
+                  </div>
+                  <span class="shrink-0 text-xs font-bold tabular-nums" [class]="scores().originality ? 'text-ink' : 'text-stone-500'">{{ scores().originality ? scores().originality + ' / 10' : 'Not scored' }}</span>
+                </div>
+                <mat-button-toggle-group class="score-grid" hideSingleSelectionIndicator
+                                         [value]="scores().originality" (change)="setScore('originality', $event.value)"
+                                         aria-label="Originality, 1 to 10">
+                  @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track n) {
+                    <mat-button-toggle [value]="n">{{ n }}</mat-button-toggle>
+                  }
+                </mat-button-toggle-group>
+              </div>
+              <div>
+                <div class="mb-2 flex items-start justify-between gap-3">
+                  <div class="min-w-0">
+                    <p class="text-sm font-bold">Category fit <span class="chip chip-neutral tabular-nums">25%</span></p>
+                    <p class="mt-1 text-xs leading-snug text-stone-500">Does it answer the brief?</p>
+                  </div>
+                  <span class="shrink-0 text-xs font-bold tabular-nums" [class]="scores().fit ? 'text-ink' : 'text-stone-500'">{{ scores().fit ? scores().fit + ' / 10' : 'Not scored' }}</span>
+                </div>
+                <mat-button-toggle-group class="score-grid" hideSingleSelectionIndicator
+                                         [value]="scores().fit" (change)="setScore('fit', $event.value)"
+                                         aria-label="Category fit, 1 to 10">
+                  @for (n of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; track n) {
+                    <mat-button-toggle [value]="n">{{ n }}</mat-button-toggle>
+                  }
+                </mat-button-toggle-group>
+              </div>
+          </div>
+          <mat-form-field class="mt-6 w-full">
+            <mat-label>Private note</mat-label>
+            <textarea matInput cdkTextareaAutosize cdkAutosizeMinRows="3" placeholder="What made you pause?"
+                      [value]="note()" (input)="note.set($any($event.target).value)"></textarea>
+            <mat-hint>Optional · only you can see it</mat-hint>
+          </mat-form-field>
+          <button matButton="filled" type="button" class="mt-4 w-full" [disabled]="!complete()" (click)="save()">
+            {{ saved() ? 'Update score' : 'Save score & next →' }}
+          </button>
+          <p class="mt-2 text-center text-xs text-stone-500">
+            {{ !complete() ? 'Score every criterion to save.' : saved() ? 'You can change this until the round closes.' : 'Your score is ready to save.' }}
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>

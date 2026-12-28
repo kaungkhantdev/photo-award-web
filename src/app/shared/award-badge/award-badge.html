@@ -1,0 +1,88 @@
+@if (place() === 'honorable') {
+  <svg viewBox="0 0 120 120" role="img" [attr.aria-label]="label()">
+    <circle cx="60" cy="60" r="56" fill="#fff" />
+    <circle
+      class="stroke-base"
+      cx="60"
+      cy="60"
+      r="52.5"
+      fill="none"
+      stroke-width="1"
+      stroke-dasharray="1 2.4"
+    />
+    <g class="fill-base">
+      @for (stem of stems; track $index) {
+        <svg:path
+          class="stroke-base"
+          [attr.d]="stem"
+          fill="none"
+          stroke-width="1.1"
+          stroke-linecap="round"
+        />
+      }
+      @for (t of leaves; track $index) {
+        <svg:path [attr.d]="leafPath" [attr.transform]="t" />
+      }
+      <path [attr.d]="crown" />
+    </g>
+    <g class="fill-deep" font-weight="800" text-anchor="middle">
+      <text x="60" y="42.5" font-size="6" letter-spacing="1.6">JURY</text>
+      <text x="60" y="60" font-size="8.2">HONOURABLE</text>
+      <text x="60" y="71" font-size="8.2" letter-spacing=".6">MENTION</text>
+    </g>
+    <path class="stroke-base" d="M44 47H76M44 76H76" stroke-width=".8" opacity=".7" />
+  </svg>
+} @else {
+  <svg viewBox="0 0 120 150" role="img" [attr.aria-label]="label()">
+    <defs>
+      <linearGradient [attr.id]="uid + '-seal'" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" class="stop-light" />
+        <stop offset=".5" class="stop-base" />
+        <stop offset="1" class="stop-deep" />
+      </linearGradient>
+      <linearGradient [attr.id]="uid + '-face'" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="stop-base" />
+        <stop offset="1" class="stop-deep" />
+      </linearGradient>
+      <linearGradient [attr.id]="uid + '-tail'" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" class="stop-deep" />
+        <stop offset=".5" class="stop-base" />
+        <stop offset="1" class="stop-deep" />
+      </linearGradient>
+    </defs>
+    <path d="M31 88H89V147L60 131 31 147Z" [attr.fill]="ref('tail')" />
+    <path [attr.d]="seal" [attr.fill]="ref('seal')" />
+    <circle cx="60" cy="60" r="47" [attr.fill]="ref('face')" />
+    <circle
+      class="stroke-light"
+      cx="60"
+      cy="60"
+      r="49"
+      fill="none"
+      stroke-width="1"
+      stroke-dasharray="1 2.4"
+      opacity=".8"
+    />
+    <g fill="#fff">
+      @for (stem of stems; track $index) {
+        <svg:path
+          [attr.d]="stem"
+          fill="none"
+          stroke="#fff"
+          stroke-width="1.1"
+          stroke-linecap="round"
+        />
+      }
+      @for (t of leaves; track $index) {
+        <svg:path [attr.d]="leafPath" [attr.transform]="t" />
+      }
+      <path [attr.d]="crown" />
+      <g font-weight="800" text-anchor="middle">
+        <text x="60" y="42.5" font-size="6" letter-spacing="1.6">WINNER</text>
+        <text x="60" y="65" font-size="13.5" letter-spacing=".3">{{ word() }}</text>
+        <text x="60" y="82" font-size="7.2" letter-spacing="1.4">AWARD</text>
+      </g>
+    </g>
+    <path d="M43 47H77M43 71.5H77" stroke="#fff" stroke-width=".8" opacity=".6" />
+  </svg>
+}

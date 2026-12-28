@@ -1,0 +1,592 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div>
+    <!-- Results are organised category by category, so a season with none
+         of them has nothing to rank. The script shows one of these two. -->
+    <section class="card" data-no-categories hidden></section>
+    <div class="space-y-6" data-results>
+      <section class="card card-pad">
+        <div class="section-head">
+          <div class="min-w-0">
+            <p class="kicker">Awards &amp; rankings</p>
+            <h2 class="section-title">Ranked by the weighted jury average</h2>
+            <p class="section-note max-w-2xl">Every entry sits where the panel put it: each judge’s criteria are combined into one weighted mark out of ten, and the entry’s rank is the average of those marks. Awards stay editable — the jury’s arithmetic is a starting point, not a verdict.</p>
+            <p class="mt-3 text-xs text-stone-500" data-weights>Visual impact 40% · Originality 35% · Category fit 25%</p>
+          </div>
+          <a href="../results.html" target="_blank" rel="noopener" class="btn btn-secondary">View public page ↗</a>
+        </div>
+        <!-- Releasing results is three steps that happen in this order, so
+             they read left to right under the heading rather than stacking
+             in a column beside it, where they outgrew the text and left a
+             blank block above it. Each step is filled by the script: a
+             closed season turns the two switches into plain facts. -->
+        <ol class="mt-5 grid gap-3 border-t border-line pt-5 md:grid-cols-3" aria-label="Releasing results">
+          <li data-step-lock>
+            <button type="button" data-lock role="switch" aria-checked="false" class="card-inset flex h-full w-full items-start gap-3 text-left transition hover:bg-fog">
+                      <span class="min-w-0 flex-1">
+                        <span class="kicker block">Step 1 · Scoring</span>
+                        <span class="mt-1 block text-sm font-bold">Scoring is open</span>
+                        <span class="mt-0.5 block text-xs text-stone-500">Lock it once every entry is fully scored, then set the awards.</span>
+                      </span>
+              <span class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full transition bg-white ring-1 ring-inset ring-stone-400">
+                        <span class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full shadow transition bg-stone-400"></span>
+                      </span>
+            </button>
+          </li>
+          <li data-step-publish>
+            <button type="button" data-publish role="switch" aria-checked="false" class="card-inset flex h-full w-full items-start gap-3 text-left transition hover:bg-fog">
+                      <span class="min-w-0 flex-1">
+                        <span class="kicker block">Step 2 · Results</span>
+                        <span class="mt-1 block text-sm font-bold">Results are private</span>
+                        <span class="mt-0.5 block text-xs text-stone-500">9 steps left before results can go public.</span>
+                      </span>
+              <span class="relative mt-0.5 h-5 w-9 shrink-0 rounded-full transition bg-white ring-1 ring-inset ring-stone-400">
+                        <span class="absolute left-0.5 top-0.5 h-4 w-4 rounded-full shadow transition bg-stone-400"></span>
+                      </span>
+            </button>
+          </li>
+          <li>
+            <div class="card-inset h-full">
+              <p class="kicker">Step 3 · Announcement</p>
+              <p class="mt-1 text-sm font-bold" data-announce-date>23 Oct 2026</p>
+              <p class="mt-0.5 text-xs font-semibold text-amber-ink" data-announce-left>60 days ago — results are still private</p>
+              <a href="season.html?season=season_2026" class="mt-2 inline-block text-xs font-bold text-ink underline underline-offset-4" data-announce-edit>Change date</a>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="card card-pad">
+        <div class="section-head">
+          <div class="min-w-0">
+            <p class="kicker">Season progress</p>
+            <h2 class="section-title" data-decided-count>0 of 6 categories have a full podium</h2>
+            <p class="section-note max-w-2xl" data-decided-note>A podium counts as complete once gold, silver and bronze are all assigned.</p>
+          </div>
+          <div class="w-full self-end sm:w-48" data-decided-meter>
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:0%;background:#D6F268"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">0%</span>
+            </div>
+          </div>
+        </div>
+        <div data-still-open>
+          <div class="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+            <span class="kicker">Still open</span>
+            <a href="awards.html?category=cat_2026_nature" class="chip-toggle">Nature &amp; Landscape</a>
+            <a href="awards.html?category=cat_2026_street" class="chip-toggle">Street &amp; Portrait</a>
+            <a href="awards.html?category=cat_2026_architecture" class="chip-toggle">Architecture</a>
+            <a href="awards.html?category=cat_2026_wildlife" class="chip-toggle">Wildlife</a>
+            <a href="awards.html?category=cat_2026_photojournalism" class="chip-toggle">Photojournalism</a>
+            <a href="awards.html?category=cat_2026_experimental" class="chip-toggle">Experimental</a>
+          </div>
+        </div>
+      </section>
+      <nav class="overflow-x-auto" aria-label="Categories">
+        <div class="flex min-w-max items-end gap-1 border-b border-line" data-tabs>
+          <a href="awards.html?category=cat_2026_nature" aria-current="page" class="tab -mb-px active">
+            Nature &amp; Landscape
+            <span class="chip ml-1.5 tabular-nums chip-neutral">0</span>
+          </a>
+          <a href="awards.html?category=cat_2026_street" class="tab -mb-px">
+            Street &amp; Portrait
+            <span class="chip ml-1.5 tabular-nums chip-neutral">0</span>
+          </a>
+          <a href="awards.html?category=cat_2026_architecture" class="tab -mb-px">
+            Architecture
+            <span class="chip ml-1.5 tabular-nums chip-neutral">0</span>
+          </a>
+          <a href="awards.html?category=cat_2026_wildlife" class="tab -mb-px">
+            Wildlife
+            <span class="chip ml-1.5 tabular-nums chip-neutral">0</span>
+          </a>
+          <a href="awards.html?category=cat_2026_photojournalism" class="tab -mb-px">
+            Photojournalism
+            <span class="chip ml-1.5 tabular-nums chip-neutral">0</span>
+          </a>
+          <a href="awards.html?category=cat_2026_experimental" class="tab -mb-px">
+            Experimental
+            <span class="chip ml-1.5 tabular-nums chip-neutral">0</span>
+          </a>
+        </div>
+      </nav>
+      <section class="card card-pad">
+        <div class="section-head">
+          <div class="min-w-0">
+            <p class="kicker">Podium</p>
+            <h2 class="section-title" data-podium-title>Nature &amp; Landscape</h2>
+            <p class="section-note max-w-2xl" data-podium-note>9 of 17 entries fully judged · Sponsored by Wander</p>
+          </div>
+          <div class="flex flex-wrap gap-2" data-podium-tools>
+            <button type="button" data-generate class="btn btn-primary">Generate from jury scores</button>
+            <button type="button" data-clear class="btn btn-secondary text-coral-ink">Clear category awards</button>
+          </div>
+        </div>
+        <div class="mt-5" data-podium>
+          <div class="grid place-items-center px-6 py-14 text-center">
+            <p class="text-3xl" aria-hidden="true">✦</p>
+            <p class="mt-3 font-display text-xl">Nothing decided yet.</p>
+            <p class="mt-1 max-w-sm text-sm leading-relaxed text-muted">The jury has scored 14 entries in Nature &amp; Landscape. Generate a first cut from those scores, then adjust anything the panel wants to argue about.</p>
+            <div class="mt-5"><button type="button" data-generate class="btn btn-primary">Generate from jury scores</button></div>
+          </div>
+        </div>
+      </section>
+      <section class="card overflow-hidden">
+        <div class="card-pad border-b border-line">
+          <div class="section-head">
+            <div class="min-w-0">
+              <p class="kicker">Leaderboard</p>
+              <h2 class="section-title" data-board-title>Nature &amp; Landscape standings</h2>
+              <p class="section-note max-w-2xl" data-board-note>Weighted average across every judge who has marked the entry. Entries with fewer than 3 scores are ranked, but cannot take an award until all 3 are in.</p>
+            </div>
+          </div>
+        </div>
+        <div data-board-empty></div>
+        <!-- Hidden while there is nothing to rank: a column header over an
+             empty body says less than the empty state above it does. -->
+        <div class="table-wrap" data-board-table>
+          <table class="lumen-table min-w-[1020px]">
+            <thead>
+            <tr>
+              <th scope="col" class="w-12">Rank</th>
+              <th scope="col">Entry</th>
+              <th scope="col">Photographer</th>
+              <th scope="col">Average</th>
+              <th scope="col">Scores</th>
+              <th scope="col">Spread</th>
+              <th scope="col" class="w-56">Award</th>
+            </tr>
+            </thead>
+            <tbody data-board-rows>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-ink text-white">1</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_25" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Lantern Season" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Lantern Season</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0304</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Zara Watanabe</td>
+              <td><span class="font-display text-lg tabular-nums">8.9</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">6.6–10.0</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:66%;width:34%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_25" aria-label="Award for Lantern Season" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-ink text-white">2</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_97" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Cold Signal" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Cold Signal</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0376</span>
+                                <span class="chip chip-neutral">incomplete</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Toma Mbele</td>
+              <td><span class="font-display text-lg tabular-nums">8.8</span></td>
+              <td class="tabular-nums text-stone-500">2 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">8.6–8.9</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:86%;width:4%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_97" aria-label="Award for Cold Signal" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-ink text-white">3</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_73" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Threshold at Noon" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">The Threshold at Noon</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0352</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Hlengiwe Ferrante</td>
+              <td><span class="font-display text-lg tabular-nums">8.5</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">7.6–9.2</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:76%;width:16%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_73" aria-label="Award for The Threshold at Noon" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">4</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_49" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Signal at Midwinter" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">The Signal at Midwinter</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0328</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Patrice Duru</td>
+              <td><span class="font-display text-lg tabular-nums">8.2</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">7.9–8.4</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:79%;width:5%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_49" aria-label="Award for The Signal at Midwinter" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">5</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_31" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Blue Hour Swimmers" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Blue Hour Swimmers</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0310</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Hlengiwe Ndlovu</td>
+              <td><span class="font-display text-lg tabular-nums">8.0</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">6.6–8.9</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:66%;width:23%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_31" aria-label="Award for Blue Hour Swimmers" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">6</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_37" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Balcony at Closing Time" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">The Balcony at Closing Time</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0316</span>
+                                <span class="chip chip-neutral">incomplete</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Amara Tanaka</td>
+              <td><span class="font-display text-lg tabular-nums">7.6</span></td>
+              <td class="tabular-nums text-stone-500">1 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">7.6–7.6</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:76%;width:4%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_37" aria-label="Award for The Balcony at Closing Time" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">7</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_109" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Corridor at Noon" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">The Corridor at Noon</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0388</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Luca Ferrante</td>
+              <td><span class="font-display text-lg tabular-nums">7.3</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">4.6–9.3</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:46%;width:47%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_109" aria-label="Award for The Corridor at Noon" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">8</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_115" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Loud Threshold" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Loud Threshold</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0394</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Mateo Papadakis</td>
+              <td><span class="font-display text-lg tabular-nums">7.2</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">5.6–10.0</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:56%;width:44%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_115" aria-label="Award for Loud Threshold" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">9</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_1" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Between Stations" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Between Stations</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0280</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Nora Al-Sayed</td>
+              <td><span class="font-display text-lg tabular-nums">6.7</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">4.4–9.4</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:44%;width:50%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_1" aria-label="Award for Between Stations" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">10</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_67" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Green Balcony" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Green Balcony</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0346</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Sana Petrova</td>
+              <td><span class="font-display text-lg tabular-nums">6.4</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">4.6–7.6</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:46%;width:30%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_67" aria-label="Award for Green Balcony" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">11</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_55" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="The Foundry at Closing Time" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">The Foundry at Closing Time</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0334</span>
+                                <span class="chip chip-neutral">incomplete</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Omar Salgado</td>
+              <td><span class="font-display text-lg tabular-nums">6.0</span></td>
+              <td class="tabular-nums text-stone-500">2 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">5.0–7.1</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:50%;width:21%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_55" aria-label="Award for The Foundry at Closing Time" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">12</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_7" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Glass House" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Glass House</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0286</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Rosa Lindqvist</td>
+              <td><span class="font-display text-lg tabular-nums">5.6</span></td>
+              <td class="tabular-nums text-stone-600">3 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">3.6–7.4</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:36%;width:38%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_7" aria-label="Award for Glass House" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">13</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_13" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Mother Tongue" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Mother Tongue</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0292</span>
+                                <span class="chip chip-neutral">incomplete</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Yusuf Demir</td>
+              <td><span class="font-display text-lg tabular-nums">4.6</span></td>
+              <td class="tabular-nums text-stone-500">2 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">4.6–4.6</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:46%;width:4%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_13" aria-label="Award for Mother Tongue" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            <tr class="align-middle hover:bg-surface">
+              <td>
+                <span class="grid h-7 w-7 place-items-center rounded-lg text-xs font-bold tabular-nums bg-fog text-stone-500">14</span>
+              </td>
+              <td>
+                <button type="button" data-entry="entry_2026_103" class="flex items-center gap-3 text-left">
+                  <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&amp;fit=crop&amp;w=320&amp;q=70" alt="Reservoir, First Frost" loading="lazy" class="h-11 w-14 shrink-0 rounded-lg bg-fog object-cover">
+                  <span class="min-w-0">
+                              <span class="block truncate font-semibold">Reservoir, First Frost</span>
+                              <span class="mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs text-stone-500">NA-0382</span>
+                                <span class="chip chip-neutral">incomplete</span>
+                              </span>
+                            </span>
+                </button>
+              </td>
+              <td class="text-stone-600">Priya Duru</td>
+              <td><span class="font-display text-lg tabular-nums">4.4</span></td>
+              <td class="tabular-nums text-stone-500">1 of 3</td>
+              <td>
+                <div class="flex items-center gap-2">
+                  <span class="w-16 shrink-0 text-xs tabular-nums text-stone-500">4.4–4.4</span>
+                  <span class="relative hidden h-1.5 w-16 rounded-full bg-fog sm:block">
+                              <span class="absolute inset-y-0 rounded-full bg-plum" style="left:44%;width:4%"></span>
+                            </span>
+                </div>
+              </td>
+              <td><select data-award="entry_2026_103" aria-label="Award for Reservoir, First Frost" class="field">
+                <option value selected>No award</option><option value="gold">Gold</option><option value="silver">Silver</option><option value="bronze">Bronze</option><option value="honorable">Honourable mention</option>
+              </select></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

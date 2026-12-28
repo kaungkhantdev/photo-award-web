@@ -1,0 +1,136 @@
+<main id="main" class="lumen-page" tabindex="-1">
+  <div class="space-y-6">
+    <section class="hero">
+      <div class="noise pointer-events-none absolute inset-0 opacity-40"></div>
+      <div class="relative">
+        <div class="flex flex-wrap items-center gap-2">
+          <p class="kicker kicker-accent" data-edition>2026 International Photo Awards</p>
+          <span data-round><span class="chip chip-on-dark">Round 1 of 2</span></span>
+        </div>
+        <!-- The page's h1 is in the top bar. The tagline is the banner's
+             own heading — an h2, as on the organizer hero. -->
+        <h2 class="mt-3 max-w-2xl font-display text-3xl leading-tight sm:text-4xl" data-tagline>Celebrating the extraordinary in the everyday.</h2>
+        <p class="mt-2 text-sm text-white/70" data-entering-as>Entering as Nora Al-Sayed · Cairo, Egypt</p>
+        <div class="mt-6 grid gap-5 sm:grid-cols-3">
+          <div>
+            <!-- The label flips to "Entries" once they have closed, so it
+                 is a region rather than fixed copy. -->
+            <p class="kicker kicker-on-dark" data-deadline-label>Entries</p>
+            <p class="mt-1.5 font-display text-2xl leading-tight"><span data-countdown>Entries have closed</span></p>
+          </div>
+          <div>
+            <p class="kicker kicker-on-dark">Entry fee</p>
+            <p class="mt-1.5 font-display text-2xl leading-tight" data-fee-range>$20 – $30</p>
+          </div>
+          <div>
+            <p class="kicker kicker-on-dark">Your live entries</p>
+            <p class="mt-1.5 font-display text-2xl leading-tight" data-live-count>2<span class="text-base text-white/70"> of 2</span></p>
+          </div>
+        </div>
+        <div class="mt-7 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <!-- The button carries .btn-invert rather than .btn-secondary:
+               it is the primary action, and .btn-primary is ink on ink
+               here. Its label and disabled state follow the deadline, so
+               the page script writes it. -->
+          <div data-start-slot><button type="button" data-act="start" class="btn btn-invert" disabled>Submissions closed</button></div>
+          <p class="max-w-md text-xs leading-relaxed text-white/70" data-deadline-note>Submissions for this season have closed. Your existing entries carry on through judging — results are announced on 23 Oct 2026.</p>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="section-head">
+        <div class="min-w-0">
+          <p class="kicker">Your allowance</p>
+          <h2 class="section-title">How much room you have left</h2>
+          <p class="section-note max-w-2xl">Each category caps how often one photographer can enter. Withdrawing a picture gives its place back.</p>
+        </div>
+      </div>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-quota>
+        <article class="card card-pad">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold leading-snug">Nature &amp; Landscape</p>
+          </div>
+          <p class="mt-1 text-xs text-stone-500">1 of 4 used · $25 per entry</p>
+          <div class="mt-3">
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:25%;background:#5B9B95"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">25%</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card-pad">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold leading-snug">Street &amp; Portrait</p>
+          </div>
+          <p class="mt-1 text-xs text-stone-500">1 of 4 used · $25 per entry</p>
+          <div class="mt-3">
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:25%;background:#F05A47"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">25%</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card-pad">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold leading-snug">Architecture</p>
+          </div>
+          <p class="mt-1 text-xs text-stone-500">0 of 4 used · $25 per entry</p>
+          <div class="mt-3">
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:0%;background:#382A52"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">0%</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card-pad">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold leading-snug">Wildlife</p>
+          </div>
+          <p class="mt-1 text-xs text-stone-500">0 of 3 used · $30 per entry</p>
+          <div class="mt-3">
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:0%;background:#A66A00"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">0%</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card-pad">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold leading-snug">Photojournalism</p>
+          </div>
+          <p class="mt-1 text-xs text-stone-500">0 of 5 used · $20 per entry</p>
+          <div class="mt-3">
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:0%;background:#347A76"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">0%</span>
+            </div>
+          </div>
+        </article>
+        <article class="card card-pad">
+          <div class="flex items-start justify-between gap-2">
+            <p class="text-sm font-bold leading-snug">Experimental</p>
+          </div>
+          <p class="mt-1 text-xs text-stone-500">0 of 5 used · $20 per entry</p>
+          <div class="mt-3">
+            <div class="flex items-center gap-3">
+              <div class="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-fog">
+                <div class="h-full rounded-full" style="width:0%;background:#7A5AA8"></div>
+              </div>
+              <span class="shrink-0 text-xs tabular-nums text-muted">0%</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </div>
+</main>

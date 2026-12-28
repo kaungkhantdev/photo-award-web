@@ -1,0 +1,73 @@
+<mat-sidenav-container class="lumen-shell">
+    <mat-sidenav
+      #rail
+      id="lumenRail"
+      class="lumen-sidenav"
+      [mode]="desktop() ? 'side' : 'over'"
+      [opened]="desktop()"
+    >
+    <aside class="lumen-sidenav-inner" [attr.aria-label]="portal()?.name">
+      <div class="lumen-rail-head mb-6 flex items-center justify-between gap-2">
+        <a routerLink="/" class="flex items-center gap-3" aria-label="Lumen Awards home">
+          <app-logo color="text-citron" />
+          <span>
+              <span class="block font-display text-xl leading-none">lumen</span>
+              <span class="kicker-brand mt-1 block text-citron">{{ portal()?.name }}</span>
+            </span>
+        </a>
+        @if (!desktop()) {
+          <button type="button" class="btn-icon btn-icon-quiet text-white/70 hover:text-black" aria-label="Close menu"
+                  (click)="rail.close()">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        }
+      </div>
+      <div class="lumen-rail-body">
+        <!-- The nav is data: each portal lists its pages in a NavSection[]
+             (features/<portal>/<portal>.nav.ts) and Main picks one by URL. -->
+        {{ console.log(nav(), portal()) }}
+        <app-rail-nav [sections]="nav()" [counts]="{ mine: 2, starred: 6 }" />
+
+        <div data-rail-footer class="mt-auto pt-6">
+          <div data-season class="mb-4">
+            <p class="kicker kicker-on-dark px-1">Season</p>
+            <p class="mt-1 px-1 text-sm font-bold">2026 International Photo Awards</p>
+          </div>
+
+          <div class="rounded-2xl border-white/10 bg-white/[.07] p-3">
+            <div class="flex items-center gap-3">
+              <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;w=160&amp;q=80" alt="Nora Al-Sayed" loading="lazy" class="h-9 w-9 shrink-0 rounded-full bg-fog object-cover">
+              <div class="min-w-0">
+                <p class="truncate text-xs font-bold">Nora Al-Sayed</p>
+                <p class="mt-0.5 truncate text-xs text-white/70">Cairo, Egypt</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+    </mat-sidenav>
+  <mat-sidenav-content class="min-w-0">
+    <header class="lumen-topbar">
+      <div class="flex min-w-0 items-center gap-3">
+        @if (!desktop()) {
+          <button type="button" class="btn-icon btn-icon-outline" aria-label="Open menu"
+                  aria-controls="lumenRail" [attr.aria-expanded]="rail.opened" (click)="rail.open()">
+            <svg viewBox="0 0 24 24" class="h-5 w-5 fill-none stroke-current stroke-2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+          </button>
+        }
+        <div class="min-w-0">
+          <p class="kicker truncate" data-page-kicker="season">2026 International Photo Awards</p>
+          <h1 class="truncate font-display text-xl leading-tight sm:text-2xl">My season - {{currentUri()}} - {{ activeUri()}}</h1>
+        </div>
+      </div>
+      @if (currentUri() == 'entrant') {
+        <div data-actions class="flex shrink-0 items-center gap-2">
+          <a routerLink="/result" class="btn btn-secondary hidden sm:inline-flex">Results ↗</a>
+          <button type="button" id="entrantStart" class="btn btn-primary" disabled>Submissions closed</button>
+        </div>
+      }
+    </header>
+    <router-outlet />
+  </mat-sidenav-content>
+  </mat-sidenav-container>
